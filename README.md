@@ -4,7 +4,8 @@ Sitio de [learnifydigital.com](https://learnifydigital.com), publicado con Netli
 
 ## Páginas
 
-- `index.html`: inicio
+- `index.html`: inicio, landing bilingüe (EN/ES) para med spas y clínicas estéticas (28/11/2026)
+- `empresas.html`: el inicio anterior (partnership con empresas)
 - `partnership.html`: partnership con empresas
 - `como-trabajamos.html`, `nosotros.html`, `contacto.html`
 - `politicas.html`: Privacidad, Términos, Reembolsos y Aviso sobre resultados (pestañas; `?tab=priv|term|reem|resu`)
