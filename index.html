@@ -1,371 +1,707 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="AI front desk for med spas and aesthetic clinics in Miami-Dade. Replies to every patient in under 60 seconds and books consults. $297/month.">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Learnify Digital · AI Front Desk for Med Spas</title>
+<title>Learnify Digital | Convierte tu audiencia en ingresos recurrentes</title>
+<meta name="description" content="Learnify Digital diseña y lanza negocios para creadores hispanos con audiencia: embudo, comunidad paga y entrega automatizada con IA. Agenda un diagnóstico gratis de tu perfil.">
+<meta property="og:title" content="Learnify Digital | Convierte tu audiencia en ingresos recurrentes">
+<meta property="og:description" content="Embudo, comunidad y entrega automatizada para creadores hispanos que ya tienen audiencia.">
+<!-- PENDIENTE: og:image propia de Learnify Digital (1200x630), subirla junto al index.html como og.jpg -->
+<meta property="og:image" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: porcelain page, one plum hero band with a live phone conversation, then calm stacked sections that read like a treatment menu. */
-:root{
-  --bg:#F7F5F8; --surface:#FFFFFF; --ink:#22152A; --muted:#6B5F72; --line:#E4DEE8;
-  --plum:#2B1834; --plum-2:#3B2447; --on-plum:#F6EEF7; --on-plum-muted:#C9B8CF;
-  --rose:#C0466F; --rose-soft:#F6E3EA; --bubble-in:#EFEAF2; --bubble-out:#C0466F; --ok:#2F8F6B;
-  --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141017; --surface:#1D1722; --ink:#F1EAF3; --muted:#AA9CB1; --line:#332A39;
-  --plum:#24152C; --plum-2:#2F1D39; --on-plum:#F6EEF7; --on-plum-muted:#BFAEC6;
-  --rose:#E2729A; --rose-soft:#3A2030; --bubble-in:#2C2333; --bubble-out:#B8416A; --ok:#5CC49A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141017; --surface:#1D1722; --ink:#F1EAF3; --muted:#AA9CB1; --line:#332A39;
-  --plum:#24152C; --plum-2:#2F1D39; --on-plum:#F6EEF7; --on-plum-muted:#BFAEC6;
-  --rose:#E2729A; --rose-soft:#3A2030; --bubble-in:#2C2333; --bubble-out:#B8416A; --ok:#5CC49A; color-scheme:dark}
+  /* Colores y líneas tomados de learnifydigital.com/empresas */
+  :root{
+    --navy:#0A1A33; --deep:#071326; --card-d:#0F2447;
+    --ice:#EEF5FC; --ice-2:#E3EEF9;
+    --mint:#34D399; --mint-ink:#0F8A5F; --sky:#7DD3FC; --blue:#1D4ED8;
+    --max:1180px; --r:22px;
+    --font:"Mozilla Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Spline Sans Mono",ui-monospace,monospace;
+  }
+  /* Cada sección define su tema; todo lo de adentro hereda estas variables */
+  .dark,.deep,nav,footer{--text:#FFFFFF;--muted:#B9CCE6;--line:rgba(125,170,230,.18);--eb:#9CD3F5;--acc:var(--mint);--card:rgba(255,255,255,.03);--topo:rgba(110,160,230,.30);color:var(--text)}
+  .dark{background:var(--navy)}
+  .deep{background:var(--deep)}
+  .light,.light-2{--text:#0A1A33;--muted:#2E4566;--line:rgba(10,26,51,.12);--eb:#2E4566;--acc:var(--mint-ink);--card:#FFFFFF;--topo:rgba(46,69,102,.20);color:var(--text)}
+  .light{background:var(--ice)}
+  .light-2{background:var(--ice-2)}
 
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body:not([data-lang="es"]) .es{display:none!important}
-body[data-lang="es"] .en{display:none!important}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
-h1,h2,h3{text-wrap:balance;margin:0}
-h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;letter-spacing:-.01em}
-h3{font-size:1.05rem;font-weight:700}
-p{margin:0}
-.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
-.lede{color:var(--muted);max-width:60ch}
-:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--navy);line-height:1.6;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  h1,h2,h3,h4{font-family:var(--font);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+  h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:18px}
+  h3{font-size:22px;margin-bottom:8px;letter-spacing:-.01em}
+  p{color:var(--muted)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  section{padding:112px 0;position:relative}
+  .has-topo{overflow:hidden}
+  canvas.topo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .center{text-align:center}
+  .eyebrow{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--eb);margin-bottom:18px}
+  .lead{font-size:19px;max-width:720px}
+  .center .lead{margin:0 auto}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:.95em 1.5em;border:0;cursor:pointer;transition:transform .15s ease, background .15s ease}
-.btn-rose{background:var(--rose);color:#fff}
-.btn-rose:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--rose) 88%, #000)}
-.btn-ghost{background:transparent;color:var(--on-plum);border:1px solid color-mix(in srgb,var(--on-plum) 35%, transparent)}
-.btn-ghost:hover{background:color-mix(in srgb,var(--on-plum) 10%, transparent)}
+  /* botones tipo píldora con flecha, como en empresas */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;font-weight:600;font-size:15.5px;padding:15px 26px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s;border:0;cursor:pointer;white-space:nowrap}
+  .btn-accent{background:var(--mint);color:var(--navy);padding:9px 9px 9px 24px}
+  .btn-accent:after{content:"→";display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--mint);font-size:16px;transition:transform .25s}
+  .btn-accent:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px rgba(52,211,153,.6)}
+  .btn-accent:hover:after{transform:translateX(3px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn-ghost:after{content:"→";transition:transform .25s}
+  .btn-ghost:hover{background:rgba(127,160,210,.10)}
+  .btn-ghost:hover:after{transform:translateX(3px)}
+  .pend{display:inline-block;background:#FFE14D;color:#000;font:600 11px/1.4 var(--mono);letter-spacing:.06em;padding:3px 8px;border-radius:4px;text-transform:uppercase}
 
-/* hero */
-.hero{background:var(--plum);color:var(--on-plum);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-180px;top:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side, color-mix(in srgb,var(--rose) 40%, transparent), transparent);pointer-events:none}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;position:relative;z-index:2}
-.brand{font-family:var(--f-display);font-size:1.55rem;letter-spacing:.01em;text-decoration:none}
-.brand i{color:var(--rose)}
-.nav-r{display:flex;align-items:center;gap:12px}
-.lang{display:inline-flex;border:1px solid color-mix(in srgb,var(--on-plum) 30%, transparent);border-radius:999px;padding:3px}
-.lang button{font:600 .8rem var(--f-mono);letter-spacing:.06em;background:none;border:0;color:var(--on-plum-muted);padding:.45em .8em;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--on-plum);color:var(--plum)}
-.nav-cta{padding:.6em 1.1em;font-size:.9rem}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:40px 80px;position:relative;z-index:2}
-.hero-grid > *{min-width:0}
-.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:-.015em}
-.hero h1 em{color:var(--rose);font-style:italic}
-.hero .sub{color:var(--on-plum-muted);font-size:1.12rem;margin-top:22px;max-width:52ch}
-.hero .sub b{color:var(--on-plum);font-weight:600}
-.channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
-.channels li{font:500 .78rem var(--f-mono);letter-spacing:.04em;border:1px solid color-mix(in srgb,var(--on-plum) 25%, transparent);border-radius:999px;padding:.35em .85em;color:var(--on-plum)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero-note{margin-top:16px;font-size:.88rem;color:var(--on-plum-muted)}
+  /* nav */
+  nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,26,51,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;font-size:19px;letter-spacing:-.01em;color:var(--text)}
+  .logo i{width:30px;height:30px;border-radius:8px;background:var(--sky);color:var(--navy);font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{text-decoration:none;font-size:15px;color:#D3E2F4}
+  .nav-links a:hover{color:#fff}
+  .nav-links .btn{color:var(--navy);font-size:14.5px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0}
 
-/* phone */
-.phone{width:min(340px,100%);margin-inline:auto;background:var(--surface);color:var(--ink);border-radius:38px;padding:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55), 0 0 0 1px color-mix(in srgb,var(--on-plum) 12%, transparent)}
-.screen{border-radius:28px;background:var(--bg);overflow:hidden}
-.ph-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
-.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--plum-2));flex:none}
-.ph-top b{display:block;font-size:.9rem}
-.ph-top small{font:.7rem var(--f-mono);color:var(--ok)}
-.chat{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:380px}
-.stamp{align-self:center;font:.68rem var(--f-mono);color:var(--muted);letter-spacing:.05em}
-.msg{max-width:84%;padding:.6em .85em;border-radius:18px;font-size:.88rem;line-height:1.4}
-.msg.in{background:var(--bubble-in);align-self:flex-start;border-bottom-left-radius:6px}
-.msg.out{background:var(--bubble-out);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
-.msg .t{display:block;font:.62rem var(--f-mono);opacity:.7;margin-top:3px}
-.booked{align-self:stretch;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;font-size:.8rem;display:flex;gap:10px;align-items:center}
-.booked .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
-@media (prefers-reduced-motion: no-preference){
-  .chat.play > *{animation:rise .5s ease both}
-  .chat.play > *:nth-child(2){animation-delay:.5s}
-  .chat.play > *:nth-child(3){animation-delay:1.4s}
-  .chat.play > *:nth-child(4){animation-delay:2.4s}
-  .chat.play > *:nth-child(5){animation-delay:3.3s}
-  .chat.play > *:nth-child(6){animation-delay:4.2s}
-  .chat.play > *:nth-child(7){animation-delay:5s}
-}
-@keyframes rise{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 100px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:64px;align-items:center;width:100%}
+  .hero h1{font-size:clamp(42px,5.6vw,74px);margin-bottom:26px}
+  .hero h1 span,.hero h1 em{display:block}
+  .hero h1 em{font-style:normal;color:var(--mint)}
+  .hero .sub{font-size:19px;max-width:620px;margin-bottom:36px}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
 
-/* sections */
-section{padding-block:88px}
-.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:720px}
+  /* foto con efecto de franjas al pasar el mouse */
+  .slice{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#0F2447;border:1px solid var(--line)}
+  .slice img,.slice canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .slice.ready img{visibility:hidden}
 
-/* leaks */
-.leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.leak{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:12px;align-content:start}
-.leak .time{font:500 .78rem var(--f-mono);color:var(--rose);letter-spacing:.04em}
-.leak .quote{font-family:var(--f-display);font-size:1.45rem;line-height:1.2}
-.leak p{color:var(--muted);font-size:.95rem}
-.leak .fix{color:var(--ink);font-size:.95rem;border-top:1px dashed var(--line);padding-top:12px}
-.leak .fix b{color:var(--ok)}
+  /* vsl */
+  .video{margin:44px auto 0;max-width:860px;aspect-ratio:16/9;background:var(--navy);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 30px 60px -30px rgba(10,26,51,.5)}
+  .play{width:76px;height:76px;border-radius:50%;background:var(--mint);position:relative}
+  .play:after{content:"";position:absolute;left:31px;top:24px;border-left:20px solid var(--navy);border-top:14px solid transparent;border-bottom:14px solid transparent}
 
-/* menu (what's included) */
-.menu-band{background:var(--surface);border-block:1px solid var(--line)}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-block:20px;border-bottom:1px solid var(--line)}
-.item h3{font-size:1.05rem}
-.item .tag{font:500 .72rem var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;align-self:center;white-space:nowrap}
-.item p{grid-column:1 / -1;color:var(--muted);font-size:.94rem}
+  /* stats */
+  .statbar{padding:70px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:8px 26px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat b{display:block;font-size:clamp(38px,4.6vw,56px);font-weight:500;letter-spacing:-.03em;color:var(--text);line-height:1.1}
+  .stat span{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:10px;align-content:start}
-.step .when{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
-.step p{color:var(--muted);font-size:.95rem}
+  /* listas con líneas divisorias */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .x-list,.ck-list{list-style:none;margin-top:22px}
+  .x-list li,.ck-list li{padding:13px 0 13px 32px;border-bottom:1px solid var(--line);position:relative;color:var(--muted)}
+  .x-list li:before{content:"✕";position:absolute;left:2px;color:#94A3B8;font-size:14px;top:14px}
+  .ck-list li:before{content:"✓";position:absolute;left:2px;color:var(--acc);font-weight:700}
+  .punch p{font-size:25px;letter-spacing:-.01em;color:var(--text);margin-top:16px;line-height:1.25}
+  .punch p:last-child{color:var(--acc)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:38px}
 
-/* price */
-.price-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
-.price-card{background:var(--plum);color:var(--on-plum);border-radius:28px;padding:40px;display:grid;gap:20px}
-.price-card .amount{font-family:var(--f-display);font-size:clamp(3.6rem,8vw,5.2rem);line-height:1}
-.price-card .amount small{font-family:var(--f-body);font-size:1rem;color:var(--on-plum-muted)}
-.price-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.price-card li{display:flex;gap:10px;align-items:baseline;color:var(--on-plum)}
-.price-card li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose);flex:none;transform:translateY(-2px)}
-.side{display:grid;gap:16px;grid-template-rows:auto auto 1fr}
-.side .box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:8px}
-.side .box .k{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.side .box .v{font-family:var(--f-display);font-size:1.6rem;line-height:1.15}
-.side .box p{color:var(--muted);font-size:.94rem}
-.math{background:var(--rose-soft);border-radius:20px;padding:24px;display:grid;gap:8px;align-content:center}
-.math p{font-size:.98rem}
+  /* pasos */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:52px}
+  .step,.card,.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;transition:border-color .25s,transform .25s}
+  .dark .step,.dark .card,.deep .card{background:var(--card-d);border-color:rgba(125,170,230,.22)}
+  .step:hover,.card:hover,.tcard:hover{border-color:var(--acc);transform:translateY(-2px)}
+  .step .n,.icon{font-family:var(--mono);font-size:14px;color:var(--acc);display:block;margin-bottom:14px}
+  .closing{margin-top:60px}
+  .closing h3{font-size:30px;margin-bottom:24px}
 
-/* faq */
-.faq{display:grid;gap:0;max-width:820px}
-details{border-bottom:1px solid var(--line);padding-block:6px}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding-block:16px;font-weight:700;font-size:1.05rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--f-mono);color:var(--rose);font-size:1.2rem;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);padding-bottom:18px;max-width:68ch}
+  /* método */
+  .big3{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text);margin:6px 0 18px}
+  .big3 em{font-style:normal;color:var(--acc)}
 
-/* final */
-.final{background:var(--plum);color:var(--on-plum)}
-.final-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.final-grid > *{min-width:0}
-.final h2 em{color:var(--rose)}
-.final .lede{color:var(--on-plum-muted);margin-top:16px}
-.test{border:1px solid color-mix(in srgb,var(--on-plum) 22%, transparent);border-radius:22px;padding:26px;display:grid;gap:10px}
-.test .k{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
-.test p{color:var(--on-plum-muted);font-size:.95rem}
-footer{padding-block:30px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  /* diferencia */
+  .diff{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-top:1px solid var(--line)}
+  .diff div{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+  .diff div:nth-child(odd){border-right:1px solid var(--line)}
+  .diff div:nth-child(even){padding-left:28px}
+  .diff b{display:block;color:var(--text);font-size:19px;font-weight:500;margin-bottom:6px}
 
-@media (max-width:900px){
-  .hero-grid,.price-grid,.final-grid{grid-template-columns:1fr}
-  .hero-grid{gap:40px;padding-block:24px 64px}
-  .leaks,.steps{grid-template-columns:1fr}
-  .menu{grid-template-columns:1fr}
-  section{padding-block:64px}
-}
-@media (max-width:520px){
-  .nav-cta{display:none}
-  .price-card{padding:28px}
-  body{font-size:16px}
-}
+  /* ¿es para ti? */
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+  .fit > div{border:1px solid var(--line);border-radius:var(--r);padding:36px;background:var(--card)}
+  .fit > div:first-child{background:var(--navy);--text:#fff;--muted:#B9CCE6;--line:rgba(125,170,230,.2);--acc:var(--mint);color:#fff}
+  .fit h3{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--eb)}
+  .fit > div:first-child h3{color:var(--mint)}
+  .fit .no li:before{content:"✕";color:#94A3B8}
+
+  /* tarjetas */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  .card p + p{margin-top:12px}
+
+  /* casos */
+  .tcard{display:flex;flex-direction:column}
+  .who{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .av{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none}
+  .who b{font-weight:600;font-size:18px}
+  .who small{color:var(--muted);font-size:13.5px}
+  .who a{color:var(--blue)}
+  .tcard h4{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--eb);margin:16px 0 6px;font-weight:500;padding-top:14px;border-top:1px solid var(--line)}
+  .tcard q{display:block;margin-top:auto;padding-top:18px;font-style:italic;color:var(--muted)}
+  .disclaimer{font-size:13px;margin-top:28px;opacity:.8}
+
+  /* equipo */
+  .team{display:grid;grid-template-columns:380px 1fr;gap:64px;align-items:center}
+  .role{font-size:16px;color:var(--mint);margin-bottom:16px;font-weight:500}
+
+  /* programas */
+  .prog{display:flex;flex-direction:column}
+  .prog .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--eb)}
+  .prog ul{margin:16px 0 28px}
+  .prog .btn{margin-top:auto}
+  .prog.featured{background:var(--navy);border-color:var(--navy);--text:#fff;--muted:#B9CCE6;--line:rgba(125,170,230,.2);--acc:var(--mint);--eb:var(--mint);color:#fff}
+
+  /* cta final */
+  .final h2{font-size:clamp(36px,5vw,62px)}
+  .calendly-inline-widget{min-width:320px;height:720px;max-width:1000px;margin:40px auto 0;background:var(--card-d);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .cal-fallback{font-size:14px;margin-top:14px}
+  .cal-fallback a{color:var(--mint)}
+  .seals{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .seals span{font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+
+  /* footer */
+  footer{background:var(--deep);padding:64px 0 36px;overflow:hidden}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot a{color:#D3E2F4;text-decoration:none;font-size:15px}
+  .foot a:hover{color:#fff}
+  .watermark{font-size:clamp(90px,19vw,250px);font-weight:500;letter-spacing:-.05em;color:#11264A;line-height:1;margin:40px 0 28px;user-select:none}
+  .legal{border-top:1px solid var(--line);padding-top:22px;font-size:14px;color:var(--muted)}
+
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .fade.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    section{padding:88px 0}
+    .two,.fit,.team,.hero-grid{grid-template-columns:1fr;gap:40px}
+    .diff{grid-template-columns:1fr}
+    .diff div:nth-child(odd){border-right:0}
+    .diff div:nth-child(even){padding-left:0}
+    .cards{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr;gap:30px 0}
+    .stat:nth-child(3){border-left:0}
+    .burger{display:block}
+    .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:26px 24px;gap:20px;border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .hero{padding-top:120px}
+    .hero .slice{max-width:420px;aspect-ratio:4/3}
+    .team .slice{max-width:380px}
+  }
+  @media (max-width:480px){
+    .hero h1{font-size:40px}
+    .btn{width:100%}
+    .fit > div,.card,.tcard,.step,.panel{padding:26px}
+    .stat{padding:8px 14px}
+    .calendly-inline-widget{height:1000px;min-width:0}
+  }
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style></head><body>
+</head>
+<body>
 
-
-<header class="hero">
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#top">Learnify<i>.</i></a>
-      <div class="nav-r">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" id="b-en" data-l="en" aria-pressed="true">EN</button>
-          <button type="button" id="b-es" data-l="es" aria-pressed="false">ES</button>
-        </div>
-        <a class="btn btn-rose nav-cta" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Book a demo</span><span class="es">Agendar demo</span></a>
-      </div>
-    </nav>
-
-    <div class="hero-grid" id="top">
-      <div>
-        <p class="eyebrow" style="color:var(--on-plum-muted)"><span class="en">For med spas &amp; aesthetic clinics in Miami-Dade</span><span class="es">Para med spas y clínicas estéticas de Miami-Dade</span></p>
-        <h1 style="margin-top:18px">
-          <span class="en">Book more patients in <em>under a week</em>, even if you never answer a single message.</span>
-          <span class="es">Agende más pacientes en <em>menos de una semana</em>, incluso sin contestar usted un solo mensaje.</span>
-        </h1>
-        <p class="sub">
-          <span class="en">An AI front desk that replies to every patient in under 60 seconds, day or night. It quotes your treatments, answers questions and <b>books the consult on your calendar</b>. Your clinic's new website is included. <b>$297 a month.</b></span>
-          <span class="es">Una recepción con IA que responde a cada paciente en menos de 60 segundos, de día o de noche. Cotiza sus tratamientos, responde dudas y <b>agenda la consulta en su calendario</b>. La web nueva de su clínica va incluida. <b>USD 297 al mes.</b></span>
-        </p>
-        <ul class="channels" aria-label="Channels">
-          <li>SMS</li><li>Instagram DM</li><li>Facebook Messenger</li><li>WhatsApp</li><li><span class="en">Web chat</span><span class="es">Chat web</span></li><li>Email</li>
-        </ul>
-        <div class="hero-ctas">
-          <a class="btn btn-rose" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Book a free 15-min demo</span><span class="es">Agendar demo gratis de 15 min</span> →</a>
-          <a class="btn btn-ghost" href="#included"><span class="en">See what's included</span><span class="es">Ver qué incluye</span></a>
-        </div>
-        <p class="hero-note"><span class="en">We build a demo for your clinic before the call. Hablamos español.</span><span class="es">Armamos una demo con su clínica antes de la llamada. We speak English too.</span></p>
-      </div>
-
-      <div class="phone" aria-label="Example conversation">
-        <div class="screen">
-          <div class="ph-top"><span class="avatar" aria-hidden="true"></span><div><b>Bella Skin Med Spa</b><small>● <span class="en">AI assistant · online</span><span class="es">Asistente IA · en línea</span></small></div></div>
-          <div class="chat play" id="chat">
-            <span class="stamp"><span class="en">Instagram DM · Tue 11:47 PM</span><span class="es">DM de Instagram · mar 11:47 p. m.</span></span>
-            <div class="msg in"><span class="en">hi! how much is botox? 🙈</span><span class="es">hola! cuánto sale el botox? 🙈</span><span class="t">11:47 PM</span></div>
-            <div class="msg out"><span class="en">Hi Daniela! Botox is $13 per unit, and most first-time forehead + 11s treatments use 20–30 units. Want me to book a free consult with our injector?</span><span class="es">¡Hola Daniela! El botox está a USD 13 por unidad, y un primer tratamiento de frente y entrecejo suele llevar de 20 a 30. ¿Le reservo una consulta gratis con nuestra inyectora?</span><span class="t">11:47 PM · 38 s</span></div>
-            <div class="msg in"><span class="en">yes!! thursday after work?</span><span class="es">sí!! el jueves después del trabajo?</span><span class="t">11:48 PM</span></div>
-            <div class="msg out"><span class="en">Thursday I have 5:30 or 6:15 PM in Doral. Which works?</span><span class="es">El jueves tengo 5:30 o 6:15 p. m. en Doral. ¿Cuál le queda mejor?</span><span class="t">11:48 PM</span></div>
-            <div class="msg in">6:15 💕<span class="t">11:49 PM</span></div>
-            <div class="booked"><span class="dot" aria-hidden="true"></span><span><b class="en">Consult booked · Thu 6:15 PM</b><b class="es">Consulta agendada · jue 6:15 p. m.</b><br><span style="color:var(--muted)" class="en">Reminder by SMS 24 h before</span><span style="color:var(--muted)" class="es">Recordatorio por SMS 24 h antes</span></span></div>
-          </div>
-        </div>
-      </div>
+<!-- ============ NAV ============ -->
+<nav class="top">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="logo"><i>L</i>Learnify Digital</a>
+    <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <div class="nav-links" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+      <a href="#inicio">Inicio</a>
+      <a href="#metodo">Método</a>
+      <a href="#casos">Casos</a>
+      <a href="#programas">Programas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="btn btn-accent cta">Aplicar</a>
     </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero dark has-topo" id="inicio">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+   <div>
+    <span class="eyebrow">Diseño y lanzamiento de negocios para creadores</span>
+    <h1>
+      <span>Ordena tu oferta.</span>
+      <span>Arma tu sistema.</span>
+      <em>Cobra todos los meses.</em>
+    </h1>
+    <p class="sub">Ayudo a creadores hispanos que ya tienen audiencia a convertirla en ingresos recurrentes con un embudo, una comunidad paga y la entrega automatizada con IA. Atacamos la causa (no tienes un sistema), no el síntoma (publicar más).</p>
+    <div class="ctas">
+      <a href="#contacto" class="btn btn-accent cta">Quiero mi diagnóstico gratis</a>
+      <a href="#metodo" class="btn btn-ghost">Ver el método</a>
+    </div>
+   </div>
+   <div class="slice fade"><img src="/assets/img/hero-trabajando.jpg" alt="Mauricio trabajando en un negocio de un cliente"></div>
   </div>
 </header>
 
-<main>
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="en">Where bookings slip away</span><span class="es">Dónde se pierden las citas</span></p>
-        <h2><span class="en">Your ads already bring the messages. The front desk can't keep up.</span><span class="es">Sus anuncios ya traen los mensajes. La recepción no da abasto.</span></h2>
-      </div>
-      <div class="leaks">
-        <article class="leak">
-          <span class="time"><span class="en">10:12 PM · Instagram</span><span class="es">10:12 p. m. · Instagram</span></span>
-          <p class="quote"><span class="en">"Price for lip filler?"</span><span class="es">"¿Precio del relleno de labios?"</span></p>
-          <p><span class="en">Nobody sees it until morning. By then she has booked with the clinic that answered first.</span><span class="es">Nadie lo ve hasta la mañana. Para entonces ya reservó con la clínica que contestó primero.</span></p>
-          <p class="fix"><b>→</b> <span class="en">Answered in seconds, with your price and an open slot.</span><span class="es">Respondido en segundos, con su precio y un horario libre.</span></p>
-        </article>
-        <article class="leak">
-          <span class="time"><span class="en">Saturday · front desk</span><span class="es">Sábado · recepción</span></span>
-          <p class="quote"><span class="en">Three patients in the lobby, the phone ringing, 14 unread DMs.</span><span class="es">Tres pacientes en la sala, el teléfono sonando y 14 DMs sin leer.</span></p>
-          <p><span class="en">Your team takes care of who is in front of them. The inbox waits.</span><span class="es">Su equipo atiende a quien tiene enfrente. La bandeja espera.</span></p>
-          <p class="fix"><b>→</b> <span class="en">Every channel answered at once, and your staff only steps in when needed.</span><span class="es">Todos los canales atendidos a la vez, y su equipo solo interviene cuando hace falta.</span></p>
-        </article>
-        <article class="leak">
-          <span class="time"><span class="en">4 months after Botox</span><span class="es">4 meses después del botox</span></span>
-          <p class="quote"><span class="en">The patient who loved her results never came back.</span><span class="es">La paciente que quedó feliz nunca volvió.</span></p>
-          <p><span class="en">No one had time to text her when it was time for a touch-up.</span><span class="es">Nadie tuvo tiempo de escribirle cuando tocaba el retoque.</span></p>
-          <p class="fix"><b>→</b> <span class="en">Automatic touch-up reminders that bring past patients back.</span><span class="es">Recordatorios automáticos de retoque que hacen volver a sus pacientes.</span></p>
-        </article>
+<!-- ============ VSL ============ -->
+<section class="light center">
+  <div class="wrap fade">
+    <span class="eyebrow">Mira esto primero</span>
+    <!-- Titular elegido: opción 1 (a confirmar por Mauricio). El plazo de 90 días es una promesa: confirmar antes de publicar. -->
+    <h2>Convierte tu audiencia en ingresos recurrentes en 90 días, sin publicar más contenido</h2>
+    <p class="lead">Cómo ayudamos a creadores con audiencia a dejar de depender de un lanzamiento o de un solo programa, a través del Método ASI: Audiencia, Sistema, Ingresos.</p>
+    <!-- PENDIENTE: video de Mauricio (YouTube o Vimeo). Reemplazar este bloque por el <iframe>. -->
+    <div class="video">
+      <div class="play"></div>
+      <span class="pend">PENDIENTE: video de Mauricio</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS (solo datos reales del documento) ============ -->
+<section class="statbar deep">
+  <div class="wrap stats fade">
+    <div class="stat"><b>3</b><span>creadores acompañados</span></div>
+    <div class="stat"><b>+275K</b><span>seguidores suman sus audiencias</span></div>
+    <div class="stat"><b>7 días</b><span>del análisis al plan presentado</span></div>
+    <!-- Cupo confirmado por Mauricio: 4 clientes nuevos por mes. -->
+    <div class="stat"><b>4</b><span>cupos nuevos por mes</span></div>
+  </div>
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="light-2 has-topo">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap two">
+    <div class="fade">
+      <span class="eyebrow">El problema real</span>
+      <h2>No te falta audiencia. Te falta un sistema que la convierta.</h2>
+      <p class="lead">Tienes miles de personas que confían en lo que sabes. Pero cada mes vuelves a empezar de cero.</p>
+      <ul class="x-list">
+        <li>Publicas todos los días y las ventas no acompañan.</li>
+        <li>Tienes un solo programa y un techo de ingresos muy claro.</li>
+        <li>Vendes tú sola o tú solo, por mensaje directo, uno por uno.</li>
+        <li>Tienes piezas sueltas: un reto, un evento, un 1 a 1, sin un camino entre ellas.</li>
+        <li>Cada lanzamiento te deja agotado y el mes siguiente se repite.</li>
+      </ul>
+    </div>
+    <div class="fade panel">
+      <h3>¿Por qué pasa?</h3>
+      <p>Porque el contenido trae atención, pero la atención sola no paga. Falta lo que hay entre Instagram y el pago: un embudo (un test, un video o un evento) que lleve a la gente a WhatsApp, a una llamada o a una membresía. Y falta una oferta con escalones, para que quien empieza con poco pueda subir.</p>
+      <div class="punch">
+        <p>Más contenido no lo arregla.</p>
+        <p>Por eso los ingresos no se sostienen.</p>
+        <p>En Learnify lo hacemos distinto.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="menu-band" id="included">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="en">Included in the membership</span><span class="es">Incluido en la membresía</span></p>
-        <h2><span class="en">Everything your front desk does by message, done 24/7.</span><span class="es">Todo lo que su recepción hace por mensaje, hecho las 24 horas.</span></h2>
+<!-- ============ PROCESO ============ -->
+<section class="dark" id="proceso">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Paso a paso</span>
+      <h2>De audiencia suelta a negocio ordenado</h2>
+      <p class="lead">Pocas preguntas, mucho análisis y un plan que puedes ver completo antes de ejecutar.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade"><span class="n">01</span><h3>Diagnóstico gratis</h3><p>Analizo tu Instagram y tus links y en una llamada de 30 minutos te muestro 3 oportunidades concretas.</p></div>
+      <div class="step fade"><span class="n">02</span><h3>Análisis completo</h3><p>Días 1 a 3: estudio todo lo público de tu negocio, sin pedirte nada todavía.</p></div>
+      <div class="step fade"><span class="n">03</span><h3>Solo 8 preguntas</h3><p>Día 4: te pregunto únicamente lo que no se ve desde afuera. Nada de formularios eternos.</p></div>
+      <div class="step fade"><span class="n">04</span><h3>Tu modelo, en Miro</h3><p>Días 5 a 7: tu modelo de negocio, tu escalera de oferta y tu plan a 90 días, presentados en un tablero y explicados en una llamada.</p></div>
+      <div class="step fade"><span class="n">05</span><h3>Implementación mes a mes</h3><p>Comunidad, landing, chatbot de WhatsApp y una reunión por semana, con un tablero de tareas y números: miembros, ventas e ingreso recurrente.</p></div>
+      <div class="step fade"><span class="n">06</span><h3>Comunidad de clientes</h3><p>Un encuentro en vivo por mes entre creadores que trabajan conmigo para compartir lo que les está funcionando.</p></div>
+    </div>
+    <div class="closing center fade">
+      <h3>Esto no es una web. Es el sistema completo de tu negocio.</h3>
+      <a href="#contacto" class="btn btn-accent cta">Aplicar · cupos limitados</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section class="light" id="metodo">
+  <div class="wrap two">
+    <div class="fade">
+      <span class="eyebrow">El método</span>
+      <!-- PENDIENTE: nombre del método. "Método ASI" es una propuesta; sin ™ hasta que esté registrado. -->
+      <h2>Método ASI</h2>
+      <p class="big3"><em>Audiencia</em> · Sistema · Ingresos</p>
+      <p class="lead">Partimos de lo que ya tienes, la gente que te sigue y confía en ti, y le construimos alrededor un modelo cerrado: una oferta con escalones, un embudo y una entrega que funciona sin que estés en todo.</p>
+    </div>
+    <div class="fade">
+      <h3>Lo que logra</h3>
+      <ul class="ck-list">
+        <li>Una escalera de oferta clara, de la entrada al programa premium.</li>
+        <li>Un embudo que lleva a tu audiencia de Instagram a WhatsApp, a una llamada o a una membresía.</li>
+        <li>Una comunidad paga que genera ingresos todos los meses.</li>
+        <li>Entrega y seguimiento automatizados con IA: bots de mail, WhatsApp y SMS.</li>
+        <li>Un tablero con tus números para decidir con datos, no con intuición.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIA ============ -->
+<section class="deep">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">La diferencia</span>
+      <h2>Por qué esta vez sí puede funcionar</h2>
+    </div>
+    <div class="diff">
+      <div class="fade"><b>Porque no te doy un curso, te diseño el negocio.</b><p>Sales con tu modelo armado, no con tareas para resolver solo.</p></div>
+      <div class="fade"><b>Porque no te pido más contenido, ordenamos el que ya tienes.</b><p>Tu audiencia ya existe. El trabajo está en lo que pasa después del post.</p></div>
+      <div class="fade"><b>Porque no entrego un plan y me voy, lo implementamos juntos.</b><p>Comunidad, landing y chatbot funcionando, con reuniones semanales.</p></div>
+      <div class="fade"><b>Porque no tomo a cualquiera, trabajo con pocos.</b><p>Cupos por mes para poder entregar bien a cada creador.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ¿ES PARA VOS? ============ -->
+<section class="light-2 has-topo">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Filtro</span>
+      <h2>Learnify no es para todos. Y está bien.</h2>
+    </div>
+    <div class="fit">
+      <div class="fade">
+        <h3>Es para ti si...</h3>
+        <ul class="ck-list">
+          <li>Tienes una audiencia real, de unos 20K a 150K seguidores.</li>
+          <li>Vendes un saber propio: salud, deporte, fe, carrera, negocios.</li>
+          <li>Hablas a público hispano, estés donde estés.</li>
+          <li>Ya vendiste algo y sientes que llegaste a un techo.</li>
+          <li>Quieres ingresos recurrentes, no depender de cada lanzamiento.</li>
+          <li>Estás dispuesto a implementar y a mirar tus números.</li>
+        </ul>
       </div>
-      <div class="menu">
-        <div class="item"><h3><span class="en">Replies in under 60 seconds</span><span class="es">Respuesta en menos de 60 segundos</span></h3><span class="tag">24/7</span><p><span class="en">SMS, Instagram, Facebook, WhatsApp, web chat and email, in English or Spanish, in the patient's language.</span><span class="es">SMS, Instagram, Facebook, WhatsApp, chat web y mail, en inglés o en español, según el idioma del paciente.</span></p></div>
-        <div class="item"><h3><span class="en">Knows your treatment menu</span><span class="es">Conoce su menú de tratamientos</span></h3><span class="tag"><span class="en">Your prices</span><span class="es">Sus precios</span></span><p><span class="en">Botox, fillers, laser, facials, body contouring. Your prices, promos and policies, written the way you would explain them.</span><span class="es">Botox, rellenos, láser, faciales, modelado corporal. Sus precios, promociones y políticas, explicados como usted los explicaría.</span></p></div>
-        <div class="item"><h3><span class="en">Books on your calendar</span><span class="es">Agenda en su calendario</span></h3><span class="tag"><span class="en">Consults</span><span class="es">Consultas</span></span><p><span class="en">Offers real open slots, confirms the appointment and collects name and phone.</span><span class="es">Ofrece horarios libres reales, confirma la cita y toma nombre y teléfono.</span></p></div>
-        <div class="item"><h3><span class="en">Reminders that cut no-shows</span><span class="es">Recordatorios contra las ausencias</span></h3><span class="tag">SMS</span><p><span class="en">Confirmation and reminder before every appointment, with an easy way to reschedule.</span><span class="es">Confirmación y recordatorio antes de cada cita, con una forma fácil de reprogramar.</span></p></div>
-        <div class="item"><h3><span class="en">Brings past patients back</span><span class="es">Hace volver a sus pacientes</span></h3><span class="tag"><span class="en">Touch-ups</span><span class="es">Retoques</span></span><p><span class="en">Follows up with people who asked and never booked, and reminds patients when their touch-up is due.</span><span class="es">Hace seguimiento a quien preguntó y no reservó, y avisa a sus pacientes cuando les toca el retoque.</span></p></div>
-        <div class="item"><h3><span class="en">New website for your clinic</span><span class="es">Web nueva para su clínica</span></h3><span class="tag"><span class="en">Included</span><span class="es">Incluida</span></span><p><span class="en">A fast, mobile-first site with your treatments, before-and-afters and a booking button, with the assistant built in.</span><span class="es">Una web rápida, pensada para el celular, con sus tratamientos, sus antes y después y un botón para reservar, con el asistente integrado.</span></p></div>
-        <div class="item"><h3><span class="en">Hands off to your team</span><span class="es">Pasa la conversación a su equipo</span></h3><span class="tag"><span class="en">Your rules</span><span class="es">Sus reglas</span></span><p><span class="en">Medical questions, complaints or VIP patients go straight to your staff with the full conversation.</span><span class="es">Las preguntas médicas, los reclamos o los pacientes VIP pasan directo a su equipo con la conversación completa.</span></p></div>
-        <div class="item"><h3><span class="en">One panel to see everything</span><span class="es">Un panel para verlo todo</span></h3><span class="tag"><span class="en">Weekly report</span><span class="es">Reporte semanal</span></span><p><span class="en">Read every conversation, see what got booked and take over any chat with one tap.</span><span class="es">Lea cada conversación, vea qué se agendó y tome cualquier chat con un toque.</span></p></div>
+      <div class="fade no">
+        <h3>No es para ti si...</h3>
+        <ul class="ck-list">
+          <li>Estás empezando y todavía no tienes audiencia.</li>
+          <li>Buscas solo una web bonita.</li>
+          <li>Quieres resultados sin cambiar nada de lo que haces.</li>
+          <li>No vas a dedicar tiempo a las reuniones semanales.</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="en">Live in under a week</span><span class="es">Funcionando en menos de una semana</span></p>
-        <h2><span class="en">You give us one call. We do the rest.</span><span class="es">Usted nos da una llamada. Nosotros hacemos el resto.</span></h2>
+<!-- ============ PILARES ============ -->
+<section class="dark">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Los 3 pilares</span>
+      <h2>Embudo, comunidad y entrega automatizada</h2>
+    </div>
+    <div class="cards">
+      <div class="card fade"><div class="icon">01</div><h3>Embudo</h3><p>Un camino claro desde tu contenido hasta el pago: un test, un video o un evento que filtra y califica.</p><p>La gente llega a WhatsApp o a una llamada sabiendo qué le ofreces y por qué.</p></div>
+      <div class="card fade"><div class="icon">02</div><h3>Comunidad</h3><p>Una membresía cerrada con buena entrega, donde tus seguidores se convierten en miembros que pagan todos los meses.</p><p>Con escalones para que quien quiera más pueda subir.</p></div>
+      <div class="card fade"><div class="icon">03</div><h3>Entrega con IA</h3><p>Bots de mail, WhatsApp y SMS, landings y agenda de reservas que trabajan mientras tú creas.</p><p>Menos tareas repetidas, más tiempo para lo que solo tú puedes hacer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASOS ============ -->
+<section class="light" id="casos">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Casos</span>
+      <h2>Creadores reales, trabajo real</h2>
+      <p class="lead">Lo que hicimos con cada uno, publicado con su permiso. Sin números inventados.</p>
+    </div>
+    <div class="cards">
+      <div class="tcard fade">
+        <div class="who"><div class="av">N</div><div><b>Natalie Kus</b><br><small>Aprobamed · <a href="https://www.instagram.com/natscholibre/" target="_blank" rel="noopener">@natscholibre</a> (140K)</small></div></div>
+        <p>Lleva médicos hispanohablantes a trabajar en Alemania.</p>
+        <h4>El problema</h4>
+        <!-- PENDIENTE: confirmar el problema con Natalie (en el documento figura "a confirmar") -->
+        <p>Un solo programa y ella sola vendiendo. <span class="pend">A confirmar</span></p>
+        <h4>Lo que hicimos</h4>
+        <p>Una escalera de programas para subir el ticket promedio y la incorporación de un equipo de ventas.</p>
+        <!-- PENDIENTE: frase real de Natalie o resultado concreto (ventas, ticket promedio) -->
+        <q><span class="pend">PENDIENTE: frase de Natalie</span></q>
       </div>
-      <div class="steps">
-        <div class="step"><span class="when"><span class="en">Day 1</span><span class="es">Día 1</span></span><h3><span class="en">15-minute call</span><span class="es">Llamada de 15 minutos</span></h3><p><span class="en">We show you the demo built for your clinic and you tell us your treatments, prices and hours.</span><span class="es">Le mostramos la demo armada para su clínica y usted nos cuenta tratamientos, precios y horarios.</span></p></div>
-        <div class="step"><span class="when"><span class="en">Days 2–4</span><span class="es">Días 2 a 4</span></span><h3><span class="en">We set everything up</span><span class="es">Configuramos todo</span></h3><p><span class="en">We connect your channels and calendar, write the answers in your clinic's tone and test them with real questions.</span><span class="es">Conectamos sus canales y su calendario, escribimos las respuestas con el tono de su clínica y las probamos con preguntas reales.</span></p></div>
-        <div class="step"><span class="when"><span class="en">Days 5–7</span><span class="es">Días 5 a 7</span></span><h3><span class="en">You approve and go live</span><span class="es">Usted aprueba y arranca</span></h3><p><span class="en">You review the answers, we turn it on, and the first consults land on your calendar.</span><span class="es">Usted revisa las respuestas, lo encendemos y las primeras consultas llegan a su calendario.</span></p></div>
+      <div class="tcard fade">
+        <div class="who"><div class="av">F</div><div><b>Fabián Lozano</b><br><small>Primal Golf System · <a href="https://www.instagram.com/fabianlozanogolf/" target="_blank" rel="noopener">@fabianlozanogolf</a> (27,6K)</small></div></div>
+        <p>Entrenador de golf con método biomecánico.</p>
+        <h4>El problema</h4>
+        <!-- PENDIENTE: confirmar el problema con Fabián (en el documento figura "a confirmar") -->
+        <p>Mucho contenido y poca venta ordenada. <span class="pend">A confirmar</span></p>
+        <h4>Lo que hicimos</h4>
+        <p>Estrategia de contenido, canales de venta, landing page y anuncios para escalar el negocio.</p>
+        <!-- PENDIENTE: frase real de Fabián o resultado concreto -->
+        <q><span class="pend">PENDIENTE: frase de Fabián</span></q>
+      </div>
+      <div class="tcard fade">
+        <div class="who"><div class="av">E</div><div><b>Elisa Chiaradia</b><br><small>RESTORED y Compass Moving · @elisachiaradia3 (108K)</small></div></div>
+        <p>Fe y fitness en Dallas, y una empresa de mudanzas de lujo.</p>
+        <h4>El problema</h4>
+        <p>Piezas sueltas: programa 1 a 1, un reto, eventos y una empresa nueva.</p>
+        <h4>Lo que hicimos</h4>
+        <p>Una comunidad cerrada con membresía, un plan a USD 10k por mes y un plan de socios para Compass, todo presentado en Miro en menos de 24 horas.</p>
+        <!-- PENDIENTE: frase real de Elisa -->
+        <q><span class="pend">PENDIENTE: frase de Elisa</span></q>
       </div>
     </div>
-  </section>
+    <!-- PENDIENTE: testimonios en video de los 3 (pedir un video corto a cada uno) y capturas de sus perfiles -->
+    <p class="disclaimer center">Resultados individuales. No son típicos ni garantizados.</p>
+    <div class="center" style="margin-top:34px"><a href="#contacto" class="btn btn-accent cta">Agendar diagnóstico gratis</a></div>
+  </div>
+</section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="price-grid">
-        <div class="price-card">
-          <p class="eyebrow" style="color:var(--on-plum-muted)"><span class="en">AI Front Desk membership</span><span class="es">Membresía Recepción IA</span></p>
-          <p class="amount">$297<small> <span class="en">/ month</span><span class="es">/ mes</span></small></p>
-          <ul>
-            <li><span class="en">All six channels, answered 24/7</span><span class="es">Los seis canales, atendidos las 24 horas</span></li>
-            <li><span class="en">Booking, reminders and follow-ups</span><span class="es">Agenda, recordatorios y seguimiento</span></li>
-            <li><span class="en">New website for your clinic</span><span class="es">Web nueva para su clínica</span></li>
-            <li><span class="en">English and Spanish</span><span class="es">Inglés y español</span></li>
-            <li><span class="en">Changes to prices and promos whenever you need</span><span class="es">Cambios de precios y promociones cuando los necesite</span></li>
-          </ul>
-          <div><a class="btn btn-rose" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Book a free demo</span><span class="es">Agendar demo gratis</span> →</a></div>
-        </div>
-        <div class="side">
-          <div class="box"><span class="k"><span class="en">Before you pay</span><span class="es">Antes de pagar</span></span><p class="v"><span class="en">A free demo built with your clinic's name and treatments.</span><span class="es">Una demo gratis con el nombre y los tratamientos de su clínica.</span></p></div>
-          <div class="box"><span class="k"><span class="en">Add-on</span><span class="es">Adicional</span></span><p class="v"><span class="en">AI voice receptionist</span><span class="es">Recepcionista de voz con IA</span></p><p><span class="en">Answers the phone too, from $497 / month.</span><span class="es">También atiende el teléfono, desde USD 497 / mes.</span></p></div>
-          <div class="math"><p><span class="en"><b>The math:</b> one filler or laser package usually costs more than a month of membership. One extra booked patient a month covers it.</span><span class="es"><b>La cuenta:</b> un paquete de rellenos o láser suele valer más que un mes de membresía. Un paciente extra agendado por mes la paga.</span></p></div>
-        </div>
+<!-- ============ EQUIPO ============ -->
+<section class="dark">
+  <div class="wrap team">
+    <div class="slice fade"><img src="/assets/img/mauricio-perfil.jpg" alt="Mauricio Martín, fundador de Learnify Digital"></div>
+    <div class="fade">
+      <span class="eyebrow">Quién está detrás</span>
+      <h2>Mauricio Martín</h2>
+      <p class="role">Fundador de Learnify Digital LLC</p>
+      <p class="lead">Diseño y lanzo negocios para creadores y emprendedores hispanos. Analizo todo lo que ya tienes, armo un modelo cerrado con comunidad y buena entrega, y lo implementamos con herramientas de IA que construí para eso.</p>
+      <p style="margin-top:14px"><span class="pend">PENDIENTE</span> 2 o 3 líneas de tu historia contadas por ti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMAS (sin precios, se dan en la llamada) ============ -->
+<section class="light-2" id="programas">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Programas</span>
+      <h2>Elige hasta dónde quieres llegar</h2>
+      <p class="lead">Todo empieza con un diagnóstico gratis. La inversión se conversa en la llamada.</p>
+    </div>
+    <div class="cards">
+      <div class="card prog fade">
+        <span class="tag">Para empezar</span>
+        <h3 style="margin-top:8px">Kit de negocio</h3>
+        <p>Para quien quiere el plan y lo ejecuta por su cuenta.</p>
+        <ul class="ck-list"><li>Análisis completo</li><li>Modelo cerrado y escalera de oferta</li><li>Plan a 90 días</li><li>Presentación en Miro</li></ul>
+        <a href="#contacto" class="btn btn-ghost cta">Ver más</a>
+      </div>
+      <div class="card prog featured fade">
+        <span class="tag">El más elegido</span>
+        <h3 style="margin-top:8px">Implementación mensual</h3>
+        <p>Para quien quiere el sistema funcionando, no solo el plan.</p>
+        <ul class="ck-list"><li>Todo el Kit de negocio</li><li>Armado de comunidad y landing</li><li>Chatbot de WhatsApp</li><li>Una reunión por semana</li></ul>
+        <a href="#contacto" class="btn btn-accent cta">Ver más</a>
+      </div>
+      <div class="card prog fade">
+        <span class="tag">Para crecer en grande</span>
+        <h3 style="margin-top:8px">Socio de crecimiento</h3>
+        <p>Para negocios que ya facturan y quieren escalar.</p>
+        <ul class="ck-list"><li>Todo lo anterior</li><li>Anuncios con especialista</li><li>Acuerdo a medida por resultados</li></ul>
+        <a href="#contacto" class="btn btn-ghost cta">Ver más</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="menu-band">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="en">Questions owners ask</span><span class="es">Lo que preguntan los dueños</span></p>
-        <h2><span class="en">Before you book</span><span class="es">Antes de agendar</span></h2>
-      </div>
-      <div class="faq">
-        <details><summary><span class="en">I already have a receptionist.</span><span class="es">Ya tengo recepcionista.</span></summary><p><span class="en">Good, keep her. The assistant covers nights, weekends and the moments she is with a patient, and passes her every conversation that needs a person.</span><span class="es">Perfecto, no la reemplaza. El asistente cubre noches, fines de semana y los momentos en que ella está con un paciente, y le pasa cada conversación que necesite una persona.</span></p></details>
-        <details><summary><span class="en">Will it sound like a robot to my patients?</span><span class="es">¿Mis pacientes van a sentir que hablan con un robot?</span></summary><p><span class="en">It writes in your clinic's tone, short and warm, and you approve the answers before it goes live. If a patient asks for a person, your team takes over.</span><span class="es">Escribe con el tono de su clínica, corto y cálido, y usted aprueba las respuestas antes de encenderlo. Si un paciente pide hablar con una persona, su equipo toma la conversación.</span></p></details>
-        <details><summary><span class="en">Does it give medical advice?</span><span class="es">¿Da consejos médicos?</span></summary><p><span class="en">No. It answers about treatments, prices and availability, and books the consult. It does not ask for medical history. Clinical questions go to your provider.</span><span class="es">No. Responde sobre tratamientos, precios y disponibilidad, y agenda la consulta. No pide historia clínica. Las preguntas clínicas van a su profesional.</span></p></details>
-        <details><summary><span class="en">I already work with a marketing agency.</span><span class="es">Ya trabajo con una agencia de marketing.</span></summary><p><span class="en">Your agency brings the leads. We make sure every one of them gets an answer and a booking. They work well together.</span><span class="es">Su agencia trae los contactos. Nosotros nos aseguramos de que cada uno reciba respuesta y una cita. Funcionan bien juntos.</span></p></details>
-        <details><summary><span class="en">Do I have to change my booking software?</span><span class="es">¿Tengo que cambiar mi sistema de turnos?</span></summary><p><span class="en">We connect to the calendar you use today. If something can't connect, we tell you on the first call.</span><span class="es">Nos conectamos al calendario que usa hoy. Si algo no se puede conectar, se lo decimos en la primera llamada.</span></p></details>
+<!-- ============ CTA FINAL ============ -->
+<section class="dark final center has-topo" id="contacto">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap fade">
+    <span class="eyebrow">Disponibilidad limitada</span>
+    <h2>Tu negocio ordenado empieza con una sola llamada</h2>
+    <p class="lead">Tomo como máximo 4 creadores nuevos por mes para entregar bien a cada uno. Elige un horario abajo para tu diagnóstico gratis de 30 minutos: analizo tu perfil antes y te llevas 3 oportunidades concretas, trabajes conmigo o no.</p>
+    <!-- Agenda de Calendly embebida. Si creás un evento propio para el diagnóstico, cambiá el link en data-url y en el link de abajo. -->
+    <div class="calendly-inline-widget" data-url="https://calendly.com/mauriciosamuelmartin-ry4d/30min?hide_gdpr_banner=1&background_color=0a1a33&text_color=ffffff&primary_color=34d399"></div>
+    <p class="cal-fallback">¿No ves la agenda? <a href="https://calendly.com/mauriciosamuelmartin-ry4d/30min" target="_blank" rel="noopener">Ábrela en Calendly</a>.</p>
+    <div class="seals"><span>Privado y confidencial</span><span>Confirmación automática</span><span>Máximo 4 clientes nuevos por mes</span></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#inicio" class="logo"><i>L</i>Learnify Digital</a>
+      <div class="foot-links">
+        <a href="#metodo">Método</a>
+        <a href="#casos">Casos</a>
+        <a href="#contacto">Agendar una llamada</a>
+        <a href="/politicas.html?tab=priv">Privacidad</a>
+        <a href="/politicas.html?tab=term">Términos</a>
+        <a href="/politicas.html?tab=resu">Aviso sobre resultados</a>
+        <a href="/empresas.html">Empresas</a>
+        <a href="https://www.instagram.com/learnifydigital/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
-  </section>
-
-  <section class="final">
-    <div class="wrap final-grid">
-      <div>
-        <h2><span class="en">See it answering <em>your</em> patients before you pay anything.</span><span class="es">Véalo respondiendo a <em>sus</em> pacientes antes de pagar nada.</span></h2>
-        <p class="lede"><span class="en">Book 15 minutes. We bring a demo with your clinic's name, treatments and prices, and you try it from your own phone.</span><span class="es">Reserve 15 minutos. Llevamos una demo con el nombre, los tratamientos y los precios de su clínica, y usted la prueba desde su propio celular.</span></p>
-        <div class="hero-ctas"><a class="btn btn-rose" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Pick a time on Calendly</span><span class="es">Elegir horario en Calendly</span> →</a></div>
-      </div>
-      <div class="test">
-        <span class="k"><span class="en">Free 60-second test</span><span class="es">Prueba gratis de 60 segundos</span></span>
-        <p><span class="en">Ask us on the call and we'll message your clinic like a new patient, then show you how long it took to get an answer.</span><span class="es">Pídalo en la llamada: le escribimos a su clínica como un paciente nuevo y le mostramos cuánto tardó en llegar la respuesta.</span></p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<div class="wrap">
-  <footer>
-    <span>Learnify Digital LLC · Miami-Dade, FL · <a href="/politicas.html?tab=priv"><span class="en">Privacy</span><span class="es">Privacidad</span></a> · <a href="/politicas.html?tab=term"><span class="en">Terms</span><span class="es">Términos</span></a></span>
-    <span class="en">learnifydigital.com · Hablamos español</span><span class="es">learnifydigital.com · We speak English</span>
-  </footer>
-</div>
+    <div class="watermark" aria-hidden="true">Learnify</div>
+    <div class="legal">© <span id="y"></span> Learnify Digital LLC · Empresa registrada en Wyoming, Estados Unidos · Online para creadores hispanos en todo el mundo</div>
+  </div>
+</footer>
 
 <script>
-(function(){
-  function setLang(l){
-    document.body.setAttribute('data-lang', l);
-    document.documentElement.lang = l;
-    document.getElementById('b-en').setAttribute('aria-pressed', l==='en');
-    document.getElementById('b-es').setAttribute('aria-pressed', l==='es');
-    try{ localStorage.setItem('lang', l) }catch(e){}
-  }
-  var start = location.hash === '#es' ? 'es' : location.hash === '#en' ? 'en' : null;
-  if(!start){ try{ start = localStorage.getItem('lang') }catch(e){} }
-  if(!start){ start = (navigator.language||'').toLowerCase().indexOf('es')===0 ? 'es' : 'en' }
-  setLang(start);
-  document.querySelectorAll('.lang button').forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.l); history.replaceState(null,'', '#'+b.dataset.l) });
-  });
-  window.addEventListener('hashchange', function(){ if(location.hash==='#es'||location.hash==='#en') setLang(location.hash.slice(1)) });
-})();
-</script>
+  /* Todos los botones de aplicar (.cta) bajan a #contacto, donde está la agenda de Calendly. */
+  document.getElementById('y').textContent = new Date().getFullYear();
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  document.querySelectorAll('.fade').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
 
-</body></html>
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Líneas topográficas que se curvan alrededor del mouse ---------- */
+  (function(){
+    // ruido suave (value noise) con semilla fija
+    var P = []; for (var i=0;i<512;i++){ P.push(((Math.sin(i*127.1+311.7)*43758.5453)%1+1)%1); }
+    function h(x,y){ return P[((x*73856093 ^ y*19349663)>>>0) % 512]; }
+    function sm(t){ return t*t*(3-2*t); }
+    function noise(x,y){
+      var xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi, u=sm(xf), v=sm(yf);
+      var a=h(xi,yi), b=h(xi+1,yi), c=h(xi,yi+1), d=h(xi+1,yi+1);
+      return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
+    }
+    function topo(cv){
+      var sec = cv.parentElement, ctx = cv.getContext('2d');
+      var W=0,H=0,dpr=1,cols=0,rows=0,S=16,F=null;
+      var seed = Math.random()*50;
+      var m = {x:-999,y:-999,tx:-999,ty:-999,a:0,ta:0};
+      var t = 0, visible = false, raf = 0;
+      function size(){
+        var r = sec.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio||1, 2);
+        W = r.width; H = r.height;
+        cv.width = W*dpr; cv.height = H*dpr;
+        cols = Math.ceil(W/S)+1; rows = Math.ceil(H/S)+1;
+        F = new Float32Array(cols*rows);
+        draw();
+      }
+      function field(){
+        var k=0, R2 = 200*200;
+        for (var j=0;j<rows;j++){
+          for (var i=0;i<cols;i++){
+            var x=i*S, y=j*S;
+            var v = noise(x/420+seed, y/420+t)*0.7 + noise(x/170+seed*2, y/170-t)*0.3;
+            if (m.a > 0.001){
+              var dx=x-m.x, dy=y-m.y;
+              v += m.a*0.55*Math.exp(-(dx*dx+dy*dy)/R2);
+            }
+            F[k++] = v;
+          }
+        }
+      }
+      function draw(){
+        if (!F) return;
+        field();
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.clearRect(0,0,W,H);
+        ctx.strokeStyle = getComputedStyle(sec).getPropertyValue('--topo') || 'rgba(110,160,230,.3)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var L=1; L<26; L++){
+          var lv = L/22;
+          for (var j=0;j<rows-1;j++){
+            for (var i=0;i<cols-1;i++){
+              var a=F[j*cols+i], b=F[j*cols+i+1], c=F[(j+1)*cols+i+1], d=F[(j+1)*cols+i];
+              var idx = (a>lv?8:0)|(b>lv?4:0)|(c>lv?2:0)|(d>lv?1:0);
+              if (idx===0||idx===15) continue;
+              var x=i*S, y=j*S;
+              var T=[x+S*(lv-a)/(b-a), y], Rr=[x+S, y+S*(lv-b)/(c-b)], B=[x+S*(lv-d)/(c-d), y+S], Lf=[x, y+S*(lv-a)/(d-a)];
+              var segs;
+              switch(idx){
+                case 1: case 14: segs=[Lf,B]; break;
+                case 2: case 13: segs=[B,Rr]; break;
+                case 3: case 12: segs=[Lf,Rr]; break;
+                case 4: case 11: segs=[T,Rr]; break;
+                case 5: segs=[Lf,T,B,Rr]; break;
+                case 6: case 9: segs=[T,B]; break;
+                case 7: case 8: segs=[Lf,T]; break;
+                case 10: segs=[Lf,B,T,Rr]; break;
+              }
+              for (var s=0;s<segs.length;s+=2){ ctx.moveTo(segs[s][0],segs[s][1]); ctx.lineTo(segs[s+1][0],segs[s+1][1]); }
+            }
+          }
+        }
+        ctx.stroke();
+      }
+      function loop(){
+        raf = 0;
+        if (!visible) return;
+        if (!REDUCED) t += 0.0009;
+        m.x += (m.tx-m.x)*0.12; m.y += (m.ty-m.y)*0.12; m.a += (m.ta-m.a)*0.08;
+        draw();
+        if (!REDUCED || Math.abs(m.ta-m.a)>0.01) raf = requestAnimationFrame(loop);
+      }
+      function kick(){ if (!raf && visible) raf = requestAnimationFrame(loop); }
+      sec.addEventListener('pointermove', function(e){
+        if (REDUCED) return;
+        var r = sec.getBoundingClientRect();
+        m.tx = e.clientX-r.left; m.ty = e.clientY-r.top;
+        if (m.a < 0.01){ m.x = m.tx; m.y = m.ty; }
+        m.ta = 1; kick();
+      });
+      sec.addEventListener('pointerleave', function(){ m.ta = 0; kick(); });
+      if ('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(sec);
+      } else { visible = true; kick(); }
+      if ('ResizeObserver' in window) new ResizeObserver(size).observe(sec); else window.addEventListener('resize', size);
+      size();
+    }
+    document.querySelectorAll('canvas.topo').forEach(topo);
+  })();
+
+  /* ---------- Fotos en franjas que se desplazan al pasar el mouse ---------- */
+  (function(){
+    document.querySelectorAll('.slice').forEach(function(box){
+      var img = box.querySelector('img'), cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+      var N = 16, off = new Array(N).fill(0), tgt = new Array(N).fill(0), mx = -1, raf = 0, W=0, H=0, dpr=1;
+      function ready(){
+        if (!img.naturalWidth) return;
+        box.appendChild(cv); box.classList.add('ready'); size();
+      }
+      function size(){
+        var r = box.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio||1,2);
+        W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; draw();
+      }
+      function draw(){
+        if (!W) return;
+        var iw = img.naturalWidth, ih = img.naturalHeight, sc = Math.max(W/iw, H/ih);
+        var sw = W/sc, sh = H/sc, sx = (iw-sw)/2, sy = (ih-sh)/2;
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.fillStyle = '#0F2447'; ctx.fillRect(0,0,W,H);
+        var w = W/N;
+        for (var i=0;i<N;i++){
+          var o = off[i], stretch = 1 + Math.abs(o)/H*1.6;
+          var srcH = sh/stretch, srcY = sy + (sh-srcH)/2 - o/sc*0.6;
+          srcY = Math.max(0, Math.min(ih-srcH, srcY));
+          ctx.drawImage(img, sx + i*(sw/N), srcY, sw/N + 0.5, srcH, i*w, 0, w + 0.5, H);
+        }
+        ctx.fillStyle = 'rgba(255,255,255,.10)';
+        for (var k=1;k<N;k++) ctx.fillRect(Math.round(k*w), 0, 1, H);
+      }
+      function loop(){
+        raf = 0; var moving = false;
+        for (var i=0;i<N;i++){
+          var c = (i+.5)*W/N;
+          tgt[i] = mx < 0 ? 0 : Math.exp(-Math.pow((c-mx)/(W*0.16),2)) * (i%2 ? 1 : -1) * H*0.16;
+          off[i] += (tgt[i]-off[i])*0.14;
+          if (Math.abs(tgt[i]-off[i]) > 0.3) moving = true;
+        }
+        draw();
+        if (moving) raf = requestAnimationFrame(loop);
+      }
+      if (!REDUCED){
+        box.addEventListener('pointermove', function(e){ mx = e.clientX - box.getBoundingClientRect().left; if(!raf) raf = requestAnimationFrame(loop); });
+        box.addEventListener('pointerleave', function(){ mx = -1; if(!raf) raf = requestAnimationFrame(loop); });
+      }
+      if ('ResizeObserver' in window) new ResizeObserver(function(){ if (box.classList.contains('ready')) size(); }).observe(box);
+      if (img.complete) ready(); else img.addEventListener('load', ready);
+    });
+  })();
+</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
