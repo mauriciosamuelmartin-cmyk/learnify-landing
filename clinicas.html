@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="AI front desk for med spas and aesthetic clinics in Miami-Dade. Replies to every patient in under 60 seconds and books consults. $297/month.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Learnify Digital · AI Front Desk for Med Spas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: porcelain page, one plum hero band with a live phone conversation, then calm stacked sections that read like a treatment menu. */
+:root{
+  --bg:#F7F5F8; --surface:#FFFFFF; --ink:#22152A; --muted:#6B5F72; --line:#E4DEE8;
+  --plum:#2B1834; --plum-2:#3B2447; --on-plum:#F6EEF7; --on-plum-muted:#C9B8CF;
+  --rose:#C0466F; --rose-soft:#F6E3EA; --bubble-in:#EFEAF2; --bubble-out:#C0466F; --ok:#2F8F6B;
+  --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141017; --surface:#1D1722; --ink:#F1EAF3; --muted:#AA9CB1; --line:#332A39;
+  --plum:#24152C; --plum-2:#2F1D39; --on-plum:#F6EEF7; --on-plum-muted:#BFAEC6;
+  --rose:#E2729A; --rose-soft:#3A2030; --bubble-in:#2C2333; --bubble-out:#B8416A; --ok:#5CC49A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141017; --surface:#1D1722; --ink:#F1EAF3; --muted:#AA9CB1; --line:#332A39;
+  --plum:#24152C; --plum-2:#2F1D39; --on-plum:#F6EEF7; --on-plum-muted:#BFAEC6;
+  --rose:#E2729A; --rose-soft:#3A2030; --bubble-in:#2C2333; --bubble-out:#B8416A; --ok:#5CC49A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body:not([data-lang="es"]) .es{display:none!important}
+body[data-lang="es"] .en{display:none!important}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.lede{color:var(--muted);max-width:60ch}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:.95em 1.5em;border:0;cursor:pointer;transition:transform .15s ease, background .15s ease}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-rose:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--rose) 88%, #000)}
+.btn-ghost{background:transparent;color:var(--on-plum);border:1px solid color-mix(in srgb,var(--on-plum) 35%, transparent)}
+.btn-ghost:hover{background:color-mix(in srgb,var(--on-plum) 10%, transparent)}
+
+/* hero */
+.hero{background:var(--plum);color:var(--on-plum);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side, color-mix(in srgb,var(--rose) 40%, transparent), transparent);pointer-events:none}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;position:relative;z-index:2}
+.brand{font-family:var(--f-display);font-size:1.55rem;letter-spacing:.01em;text-decoration:none}
+.brand i{color:var(--rose)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;border:1px solid color-mix(in srgb,var(--on-plum) 30%, transparent);border-radius:999px;padding:3px}
+.lang button{font:600 .8rem var(--f-mono);letter-spacing:.06em;background:none;border:0;color:var(--on-plum-muted);padding:.45em .8em;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--on-plum);color:var(--plum)}
+.nav-cta{padding:.6em 1.1em;font-size:.9rem}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:40px 80px;position:relative;z-index:2}
+.hero-grid > *{min-width:0}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:-.015em}
+.hero h1 em{color:var(--rose);font-style:italic}
+.hero .sub{color:var(--on-plum-muted);font-size:1.12rem;margin-top:22px;max-width:52ch}
+.hero .sub b{color:var(--on-plum);font-weight:600}
+.channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.channels li{font:500 .78rem var(--f-mono);letter-spacing:.04em;border:1px solid color-mix(in srgb,var(--on-plum) 25%, transparent);border-radius:999px;padding:.35em .85em;color:var(--on-plum)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-note{margin-top:16px;font-size:.88rem;color:var(--on-plum-muted)}
+
+/* phone */
+.phone{width:min(340px,100%);margin-inline:auto;background:var(--surface);color:var(--ink);border-radius:38px;padding:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55), 0 0 0 1px color-mix(in srgb,var(--on-plum) 12%, transparent)}
+.screen{border-radius:28px;background:var(--bg);overflow:hidden}
+.ph-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--plum-2));flex:none}
+.ph-top b{display:block;font-size:.9rem}
+.ph-top small{font:.7rem var(--f-mono);color:var(--ok)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:380px}
+.stamp{align-self:center;font:.68rem var(--f-mono);color:var(--muted);letter-spacing:.05em}
+.msg{max-width:84%;padding:.6em .85em;border-radius:18px;font-size:.88rem;line-height:1.4}
+.msg.in{background:var(--bubble-in);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.out{background:var(--bubble-out);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.msg .t{display:block;font:.62rem var(--f-mono);opacity:.7;margin-top:3px}
+.booked{align-self:stretch;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;font-size:.8rem;display:flex;gap:10px;align-items:center}
+.booked .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+@media (prefers-reduced-motion: no-preference){
+  .chat.play > *{animation:rise .5s ease both}
+  .chat.play > *:nth-child(2){animation-delay:.5s}
+  .chat.play > *:nth-child(3){animation-delay:1.4s}
+  .chat.play > *:nth-child(4){animation-delay:2.4s}
+  .chat.play > *:nth-child(5){animation-delay:3.3s}
+  .chat.play > *:nth-child(6){animation-delay:4.2s}
+  .chat.play > *:nth-child(7){animation-delay:5s}
+}
+@keyframes rise{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding-block:88px}
+.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:720px}
+
+/* leaks */
+.leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.leak{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:12px;align-content:start}
+.leak .time{font:500 .78rem var(--f-mono);color:var(--rose);letter-spacing:.04em}
+.leak .quote{font-family:var(--f-display);font-size:1.45rem;line-height:1.2}
+.leak p{color:var(--muted);font-size:.95rem}
+.leak .fix{color:var(--ink);font-size:.95rem;border-top:1px dashed var(--line);padding-top:12px}
+.leak .fix b{color:var(--ok)}
+
+/* menu (what's included) */
+.menu-band{background:var(--surface);border-block:1px solid var(--line)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-block:20px;border-bottom:1px solid var(--line)}
+.item h3{font-size:1.05rem}
+.item .tag{font:500 .72rem var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;align-self:center;white-space:nowrap}
+.item p{grid-column:1 / -1;color:var(--muted);font-size:.94rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:10px;align-content:start}
+.step .when{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* price */
+.price-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.price-card{background:var(--plum);color:var(--on-plum);border-radius:28px;padding:40px;display:grid;gap:20px}
+.price-card .amount{font-family:var(--f-display);font-size:clamp(3.6rem,8vw,5.2rem);line-height:1}
+.price-card .amount small{font-family:var(--f-body);font-size:1rem;color:var(--on-plum-muted)}
+.price-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.price-card li{display:flex;gap:10px;align-items:baseline;color:var(--on-plum)}
+.price-card li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose);flex:none;transform:translateY(-2px)}
+.side{display:grid;gap:16px;grid-template-rows:auto auto 1fr}
+.side .box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:8px}
+.side .box .k{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.side .box .v{font-family:var(--f-display);font-size:1.6rem;line-height:1.15}
+.side .box p{color:var(--muted);font-size:.94rem}
+.math{background:var(--rose-soft);border-radius:20px;padding:24px;display:grid;gap:8px;align-content:center}
+.math p{font-size:.98rem}
+
+/* faq */
+.faq{display:grid;gap:0;max-width:820px}
+details{border-bottom:1px solid var(--line);padding-block:6px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding-block:16px;font-weight:700;font-size:1.05rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--rose);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding-bottom:18px;max-width:68ch}
+
+/* final */
+.final{background:var(--plum);color:var(--on-plum)}
+.final-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.final-grid > *{min-width:0}
+.final h2 em{color:var(--rose)}
+.final .lede{color:var(--on-plum-muted);margin-top:16px}
+.test{border:1px solid color-mix(in srgb,var(--on-plum) 22%, transparent);border-radius:22px;padding:26px;display:grid;gap:10px}
+.test .k{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.test p{color:var(--on-plum-muted);font-size:.95rem}
+footer{padding-block:30px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero-grid,.price-grid,.final-grid{grid-template-columns:1fr}
+  .hero-grid{gap:40px;padding-block:24px 64px}
+  .leaks,.steps{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  section{padding-block:64px}
+}
+@media (max-width:520px){
+  .nav-cta{display:none}
+  .price-card{padding:28px}
+  body{font-size:16px}
+}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style></head><body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">Learnify<i>.</i></a>
+      <div class="nav-r">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" id="b-en" data-l="en" aria-pressed="true">EN</button>
+          <button type="button" id="b-es" data-l="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="btn btn-rose nav-cta" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Book a demo</span><span class="es">Agendar demo</span></a>
+      </div>
+    </nav>
+
+    <div class="hero-grid" id="top">
+      <div>
+        <p class="eyebrow" style="color:var(--on-plum-muted)"><span class="en">For med spas &amp; aesthetic clinics in Miami-Dade</span><span class="es">Para med spas y clínicas estéticas de Miami-Dade</span></p>
+        <h1 style="margin-top:18px">
+          <span class="en">Book more patients in <em>under a week</em>, even if you never answer a single message.</span>
+          <span class="es">Agende más pacientes en <em>menos de una semana</em>, incluso sin contestar usted un solo mensaje.</span>
+        </h1>
+        <p class="sub">
+          <span class="en">An AI front desk that replies to every patient in under 60 seconds, day or night. It quotes your treatments, answers questions and <b>books the consult on your calendar</b>. Your clinic's new website is included. <b>$297 a month.</b></span>
+          <span class="es">Una recepción con IA que responde a cada paciente en menos de 60 segundos, de día o de noche. Cotiza sus tratamientos, responde dudas y <b>agenda la consulta en su calendario</b>. La web nueva de su clínica va incluida. <b>USD 297 al mes.</b></span>
+        </p>
+        <ul class="channels" aria-label="Channels">
+          <li>SMS</li><li>Instagram DM</li><li>Facebook Messenger</li><li>WhatsApp</li><li><span class="en">Web chat</span><span class="es">Chat web</span></li><li>Email</li>
+        </ul>
+        <div class="hero-ctas">
+          <a class="btn btn-rose" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Book a free 15-min demo</span><span class="es">Agendar demo gratis de 15 min</span> →</a>
+          <a class="btn btn-ghost" href="#included"><span class="en">See what's included</span><span class="es">Ver qué incluye</span></a>
+        </div>
+        <p class="hero-note"><span class="en">We build a demo for your clinic before the call. Hablamos español.</span><span class="es">Armamos una demo con su clínica antes de la llamada. We speak English too.</span></p>
+      </div>
+
+      <div class="phone" aria-label="Example conversation">
+        <div class="screen">
+          <div class="ph-top"><span class="avatar" aria-hidden="true"></span><div><b>Bella Skin Med Spa</b><small>● <span class="en">AI assistant · online</span><span class="es">Asistente IA · en línea</span></small></div></div>
+          <div class="chat play" id="chat">
+            <span class="stamp"><span class="en">Instagram DM · Tue 11:47 PM</span><span class="es">DM de Instagram · mar 11:47 p. m.</span></span>
+            <div class="msg in"><span class="en">hi! how much is botox? 🙈</span><span class="es">hola! cuánto sale el botox? 🙈</span><span class="t">11:47 PM</span></div>
+            <div class="msg out"><span class="en">Hi Daniela! Botox is $13 per unit, and most first-time forehead + 11s treatments use 20–30 units. Want me to book a free consult with our injector?</span><span class="es">¡Hola Daniela! El botox está a USD 13 por unidad, y un primer tratamiento de frente y entrecejo suele llevar de 20 a 30. ¿Le reservo una consulta gratis con nuestra inyectora?</span><span class="t">11:47 PM · 38 s</span></div>
+            <div class="msg in"><span class="en">yes!! thursday after work?</span><span class="es">sí!! el jueves después del trabajo?</span><span class="t">11:48 PM</span></div>
+            <div class="msg out"><span class="en">Thursday I have 5:30 or 6:15 PM in Doral. Which works?</span><span class="es">El jueves tengo 5:30 o 6:15 p. m. en Doral. ¿Cuál le queda mejor?</span><span class="t">11:48 PM</span></div>
+            <div class="msg in">6:15 💕<span class="t">11:49 PM</span></div>
+            <div class="booked"><span class="dot" aria-hidden="true"></span><span><b class="en">Consult booked · Thu 6:15 PM</b><b class="es">Consulta agendada · jue 6:15 p. m.</b><br><span style="color:var(--muted)" class="en">Reminder by SMS 24 h before</span><span style="color:var(--muted)" class="es">Recordatorio por SMS 24 h antes</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Where bookings slip away</span><span class="es">Dónde se pierden las citas</span></p>
+        <h2><span class="en">Your ads already bring the messages. The front desk can't keep up.</span><span class="es">Sus anuncios ya traen los mensajes. La recepción no da abasto.</span></h2>
+      </div>
+      <div class="leaks">
+        <article class="leak">
+          <span class="time"><span class="en">10:12 PM · Instagram</span><span class="es">10:12 p. m. · Instagram</span></span>
+          <p class="quote"><span class="en">"Price for lip filler?"</span><span class="es">"¿Precio del relleno de labios?"</span></p>
+          <p><span class="en">Nobody sees it until morning. By then she has booked with the clinic that answered first.</span><span class="es">Nadie lo ve hasta la mañana. Para entonces ya reservó con la clínica que contestó primero.</span></p>
+          <p class="fix"><b>→</b> <span class="en">Answered in seconds, with your price and an open slot.</span><span class="es">Respondido en segundos, con su precio y un horario libre.</span></p>
+        </article>
+        <article class="leak">
+          <span class="time"><span class="en">Saturday · front desk</span><span class="es">Sábado · recepción</span></span>
+          <p class="quote"><span class="en">Three patients in the lobby, the phone ringing, 14 unread DMs.</span><span class="es">Tres pacientes en la sala, el teléfono sonando y 14 DMs sin leer.</span></p>
+          <p><span class="en">Your team takes care of who is in front of them. The inbox waits.</span><span class="es">Su equipo atiende a quien tiene enfrente. La bandeja espera.</span></p>
+          <p class="fix"><b>→</b> <span class="en">Every channel answered at once, and your staff only steps in when needed.</span><span class="es">Todos los canales atendidos a la vez, y su equipo solo interviene cuando hace falta.</span></p>
+        </article>
+        <article class="leak">
+          <span class="time"><span class="en">4 months after Botox</span><span class="es">4 meses después del botox</span></span>
+          <p class="quote"><span class="en">The patient who loved her results never came back.</span><span class="es">La paciente que quedó feliz nunca volvió.</span></p>
+          <p><span class="en">No one had time to text her when it was time for a touch-up.</span><span class="es">Nadie tuvo tiempo de escribirle cuando tocaba el retoque.</span></p>
+          <p class="fix"><b>→</b> <span class="en">Automatic touch-up reminders that bring past patients back.</span><span class="es">Recordatorios automáticos de retoque que hacen volver a sus pacientes.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-band" id="included">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Included in the membership</span><span class="es">Incluido en la membresía</span></p>
+        <h2><span class="en">Everything your front desk does by message, done 24/7.</span><span class="es">Todo lo que su recepción hace por mensaje, hecho las 24 horas.</span></h2>
+      </div>
+      <div class="menu">
+        <div class="item"><h3><span class="en">Replies in under 60 seconds</span><span class="es">Respuesta en menos de 60 segundos</span></h3><span class="tag">24/7</span><p><span class="en">SMS, Instagram, Facebook, WhatsApp, web chat and email, in English or Spanish, in the patient's language.</span><span class="es">SMS, Instagram, Facebook, WhatsApp, chat web y mail, en inglés o en español, según el idioma del paciente.</span></p></div>
+        <div class="item"><h3><span class="en">Knows your treatment menu</span><span class="es">Conoce su menú de tratamientos</span></h3><span class="tag"><span class="en">Your prices</span><span class="es">Sus precios</span></span><p><span class="en">Botox, fillers, laser, facials, body contouring. Your prices, promos and policies, written the way you would explain them.</span><span class="es">Botox, rellenos, láser, faciales, modelado corporal. Sus precios, promociones y políticas, explicados como usted los explicaría.</span></p></div>
+        <div class="item"><h3><span class="en">Books on your calendar</span><span class="es">Agenda en su calendario</span></h3><span class="tag"><span class="en">Consults</span><span class="es">Consultas</span></span><p><span class="en">Offers real open slots, confirms the appointment and collects name and phone.</span><span class="es">Ofrece horarios libres reales, confirma la cita y toma nombre y teléfono.</span></p></div>
+        <div class="item"><h3><span class="en">Reminders that cut no-shows</span><span class="es">Recordatorios contra las ausencias</span></h3><span class="tag">SMS</span><p><span class="en">Confirmation and reminder before every appointment, with an easy way to reschedule.</span><span class="es">Confirmación y recordatorio antes de cada cita, con una forma fácil de reprogramar.</span></p></div>
+        <div class="item"><h3><span class="en">Brings past patients back</span><span class="es">Hace volver a sus pacientes</span></h3><span class="tag"><span class="en">Touch-ups</span><span class="es">Retoques</span></span><p><span class="en">Follows up with people who asked and never booked, and reminds patients when their touch-up is due.</span><span class="es">Hace seguimiento a quien preguntó y no reservó, y avisa a sus pacientes cuando les toca el retoque.</span></p></div>
+        <div class="item"><h3><span class="en">New website for your clinic</span><span class="es">Web nueva para su clínica</span></h3><span class="tag"><span class="en">Included</span><span class="es">Incluida</span></span><p><span class="en">A fast, mobile-first site with your treatments, before-and-afters and a booking button, with the assistant built in.</span><span class="es">Una web rápida, pensada para el celular, con sus tratamientos, sus antes y después y un botón para reservar, con el asistente integrado.</span></p></div>
+        <div class="item"><h3><span class="en">Hands off to your team</span><span class="es">Pasa la conversación a su equipo</span></h3><span class="tag"><span class="en">Your rules</span><span class="es">Sus reglas</span></span><p><span class="en">Medical questions, complaints or VIP patients go straight to your staff with the full conversation.</span><span class="es">Las preguntas médicas, los reclamos o los pacientes VIP pasan directo a su equipo con la conversación completa.</span></p></div>
+        <div class="item"><h3><span class="en">One panel to see everything</span><span class="es">Un panel para verlo todo</span></h3><span class="tag"><span class="en">Weekly report</span><span class="es">Reporte semanal</span></span><p><span class="en">Read every conversation, see what got booked and take over any chat with one tap.</span><span class="es">Lea cada conversación, vea qué se agendó y tome cualquier chat con un toque.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Live in under a week</span><span class="es">Funcionando en menos de una semana</span></p>
+        <h2><span class="en">You give us one call. We do the rest.</span><span class="es">Usted nos da una llamada. Nosotros hacemos el resto.</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="when"><span class="en">Day 1</span><span class="es">Día 1</span></span><h3><span class="en">15-minute call</span><span class="es">Llamada de 15 minutos</span></h3><p><span class="en">We show you the demo built for your clinic and you tell us your treatments, prices and hours.</span><span class="es">Le mostramos la demo armada para su clínica y usted nos cuenta tratamientos, precios y horarios.</span></p></div>
+        <div class="step"><span class="when"><span class="en">Days 2–4</span><span class="es">Días 2 a 4</span></span><h3><span class="en">We set everything up</span><span class="es">Configuramos todo</span></h3><p><span class="en">We connect your channels and calendar, write the answers in your clinic's tone and test them with real questions.</span><span class="es">Conectamos sus canales y su calendario, escribimos las respuestas con el tono de su clínica y las probamos con preguntas reales.</span></p></div>
+        <div class="step"><span class="when"><span class="en">Days 5–7</span><span class="es">Días 5 a 7</span></span><h3><span class="en">You approve and go live</span><span class="es">Usted aprueba y arranca</span></h3><p><span class="en">You review the answers, we turn it on, and the first consults land on your calendar.</span><span class="es">Usted revisa las respuestas, lo encendemos y las primeras consultas llegan a su calendario.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="price-grid">
+        <div class="price-card">
+          <p class="eyebrow" style="color:var(--on-plum-muted)"><span class="en">AI Front Desk membership</span><span class="es">Membresía Recepción IA</span></p>
+          <p class="amount">$297<small> <span class="en">/ month</span><span class="es">/ mes</span></small></p>
+          <ul>
+            <li><span class="en">All six channels, answered 24/7</span><span class="es">Los seis canales, atendidos las 24 horas</span></li>
+            <li><span class="en">Booking, reminders and follow-ups</span><span class="es">Agenda, recordatorios y seguimiento</span></li>
+            <li><span class="en">New website for your clinic</span><span class="es">Web nueva para su clínica</span></li>
+            <li><span class="en">English and Spanish</span><span class="es">Inglés y español</span></li>
+            <li><span class="en">Changes to prices and promos whenever you need</span><span class="es">Cambios de precios y promociones cuando los necesite</span></li>
+          </ul>
+          <div><a class="btn btn-rose" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Book a free demo</span><span class="es">Agendar demo gratis</span> →</a></div>
+        </div>
+        <div class="side">
+          <div class="box"><span class="k"><span class="en">Before you pay</span><span class="es">Antes de pagar</span></span><p class="v"><span class="en">A free demo built with your clinic's name and treatments.</span><span class="es">Una demo gratis con el nombre y los tratamientos de su clínica.</span></p></div>
+          <div class="box"><span class="k"><span class="en">Add-on</span><span class="es">Adicional</span></span><p class="v"><span class="en">AI voice receptionist</span><span class="es">Recepcionista de voz con IA</span></p><p><span class="en">Answers the phone too, from $497 / month.</span><span class="es">También atiende el teléfono, desde USD 497 / mes.</span></p></div>
+          <div class="math"><p><span class="en"><b>The math:</b> one filler or laser package usually costs more than a month of membership. One extra booked patient a month covers it.</span><span class="es"><b>La cuenta:</b> un paquete de rellenos o láser suele valer más que un mes de membresía. Un paciente extra agendado por mes la paga.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Questions owners ask</span><span class="es">Lo que preguntan los dueños</span></p>
+        <h2><span class="en">Before you book</span><span class="es">Antes de agendar</span></h2>
+      </div>
+      <div class="faq">
+        <details><summary><span class="en">I already have a receptionist.</span><span class="es">Ya tengo recepcionista.</span></summary><p><span class="en">Good, keep her. The assistant covers nights, weekends and the moments she is with a patient, and passes her every conversation that needs a person.</span><span class="es">Perfecto, no la reemplaza. El asistente cubre noches, fines de semana y los momentos en que ella está con un paciente, y le pasa cada conversación que necesite una persona.</span></p></details>
+        <details><summary><span class="en">Will it sound like a robot to my patients?</span><span class="es">¿Mis pacientes van a sentir que hablan con un robot?</span></summary><p><span class="en">It writes in your clinic's tone, short and warm, and you approve the answers before it goes live. If a patient asks for a person, your team takes over.</span><span class="es">Escribe con el tono de su clínica, corto y cálido, y usted aprueba las respuestas antes de encenderlo. Si un paciente pide hablar con una persona, su equipo toma la conversación.</span></p></details>
+        <details><summary><span class="en">Does it give medical advice?</span><span class="es">¿Da consejos médicos?</span></summary><p><span class="en">No. It answers about treatments, prices and availability, and books the consult. It does not ask for medical history. Clinical questions go to your provider.</span><span class="es">No. Responde sobre tratamientos, precios y disponibilidad, y agenda la consulta. No pide historia clínica. Las preguntas clínicas van a su profesional.</span></p></details>
+        <details><summary><span class="en">I already work with a marketing agency.</span><span class="es">Ya trabajo con una agencia de marketing.</span></summary><p><span class="en">Your agency brings the leads. We make sure every one of them gets an answer and a booking. They work well together.</span><span class="es">Su agencia trae los contactos. Nosotros nos aseguramos de que cada uno reciba respuesta y una cita. Funcionan bien juntos.</span></p></details>
+        <details><summary><span class="en">Do I have to change my booking software?</span><span class="es">¿Tengo que cambiar mi sistema de turnos?</span></summary><p><span class="en">We connect to the calendar you use today. If something can't connect, we tell you on the first call.</span><span class="es">Nos conectamos al calendario que usa hoy. Si algo no se puede conectar, se lo decimos en la primera llamada.</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap final-grid">
+      <div>
+        <h2><span class="en">See it answering <em>your</em> patients before you pay anything.</span><span class="es">Véalo respondiendo a <em>sus</em> pacientes antes de pagar nada.</span></h2>
+        <p class="lede"><span class="en">Book 15 minutes. We bring a demo with your clinic's name, treatments and prices, and you try it from your own phone.</span><span class="es">Reserve 15 minutos. Llevamos una demo con el nombre, los tratamientos y los precios de su clínica, y usted la prueba desde su propio celular.</span></p>
+        <div class="hero-ctas"><a class="btn btn-rose" href="https://calendly.com/mauriciosamuelmartin-ry4d/free-ai-front-desk-demo-for-med-spas" target="_blank" rel="noopener"><span class="en">Pick a time on Calendly</span><span class="es">Elegir horario en Calendly</span> →</a></div>
+      </div>
+      <div class="test">
+        <span class="k"><span class="en">Free 60-second test</span><span class="es">Prueba gratis de 60 segundos</span></span>
+        <p><span class="en">Ask us on the call and we'll message your clinic like a new patient, then show you how long it took to get an answer.</span><span class="es">Pídalo en la llamada: le escribimos a su clínica como un paciente nuevo y le mostramos cuánto tardó en llegar la respuesta.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Learnify Digital LLC · Miami-Dade, FL · <a href="/politicas.html?tab=priv"><span class="en">Privacy</span><span class="es">Privacidad</span></a> · <a href="/politicas.html?tab=term"><span class="en">Terms</span><span class="es">Términos</span></a></span>
+    <span class="en">learnifydigital.com · Hablamos español</span><span class="es">learnifydigital.com · We speak English</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  function setLang(l){
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    document.getElementById('b-en').setAttribute('aria-pressed', l==='en');
+    document.getElementById('b-es').setAttribute('aria-pressed', l==='es');
+    try{ localStorage.setItem('lang', l) }catch(e){}
+  }
+  var start = location.hash === '#es' ? 'es' : location.hash === '#en' ? 'en' : null;
+  if(!start){ try{ start = localStorage.getItem('lang') }catch(e){} }
+  if(!start){ start = (navigator.language||'').toLowerCase().indexOf('es')===0 ? 'es' : 'en' }
+  setLang(start);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.l); history.replaceState(null,'', '#'+b.dataset.l) });
+  });
+  window.addEventListener('hashchange', function(){ if(location.hash==='#es'||location.hash==='#en') setLang(location.hash.slice(1)) });
+})();
+</script>
+
+</body></html>
