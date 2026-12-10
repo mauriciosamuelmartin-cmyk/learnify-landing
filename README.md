@@ -4,8 +4,8 @@ Sitio de [learnifydigital.com](https://learnifydigital.com), publicado con Netli
 
 ## Páginas
 
-- `index.html`: inicio, landing para creadores hispanos (diseño y lanzamiento de negocios, agenda de Calendly) (01/12/2026)
-- `clinicas.html`: el inicio anterior, landing bilingüe (EN/ES) para med spas y clínicas estéticas
+- `index.html`: inicio, landing bilingüe (EN/ES) para med spas y clínicas estéticas, con la agenda de Calendly abierta al final (`#agenda`) (10/12/2026)
+- `creadores.html`: landing para creadores hispanos (fue el inicio del 01/12 al 10/12/2026)
 - `empresas.html`: el inicio anterior (partnership con empresas)
 - `partnership.html`: partnership con empresas
 - `como-trabajamos.html`, `nosotros.html`, `contacto.html`

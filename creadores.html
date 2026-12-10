@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Learnify Digital | Convierte tu audiencia en ingresos recurrentes</title>
+<meta name="description" content="Learnify Digital diseña y lanza negocios para creadores hispanos con audiencia: embudo, comunidad paga y entrega automatizada con IA. Agenda un diagnóstico gratis de tu perfil.">
+<meta property="og:title" content="Learnify Digital | Convierte tu audiencia en ingresos recurrentes">
+<meta property="og:description" content="Embudo, comunidad y entrega automatizada para creadores hispanos que ya tienen audiencia.">
+<!-- PENDIENTE: og:image propia de Learnify Digital (1200x630), subirla junto al index.html como og.jpg -->
+<meta property="og:image" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Colores y líneas tomados de learnifydigital.com/empresas */
+  :root{
+    --navy:#0A1A33; --deep:#071326; --card-d:#0F2447;
+    --ice:#EEF5FC; --ice-2:#E3EEF9;
+    --mint:#34D399; --mint-ink:#0F8A5F; --sky:#7DD3FC; --blue:#1D4ED8;
+    --max:1180px; --r:22px;
+    --font:"Mozilla Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Spline Sans Mono",ui-monospace,monospace;
+  }
+  /* Cada sección define su tema; todo lo de adentro hereda estas variables */
+  .dark,.deep,nav,footer{--text:#FFFFFF;--muted:#B9CCE6;--line:rgba(125,170,230,.18);--eb:#9CD3F5;--acc:var(--mint);--card:rgba(255,255,255,.03);--topo:rgba(110,160,230,.30);color:var(--text)}
+  .dark{background:var(--navy)}
+  .deep{background:var(--deep)}
+  .light,.light-2{--text:#0A1A33;--muted:#2E4566;--line:rgba(10,26,51,.12);--eb:#2E4566;--acc:var(--mint-ink);--card:#FFFFFF;--topo:rgba(46,69,102,.20);color:var(--text)}
+  .light{background:var(--ice)}
+  .light-2{background:var(--ice-2)}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--navy);line-height:1.6;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  h1,h2,h3,h4{font-family:var(--font);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+  h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:18px}
+  h3{font-size:22px;margin-bottom:8px;letter-spacing:-.01em}
+  p{color:var(--muted)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  section{padding:112px 0;position:relative}
+  .has-topo{overflow:hidden}
+  canvas.topo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .center{text-align:center}
+  .eyebrow{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--eb);margin-bottom:18px}
+  .lead{font-size:19px;max-width:720px}
+  .center .lead{margin:0 auto}
+
+  /* botones tipo píldora con flecha, como en empresas */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;font-weight:600;font-size:15.5px;padding:15px 26px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s;border:0;cursor:pointer;white-space:nowrap}
+  .btn-accent{background:var(--mint);color:var(--navy);padding:9px 9px 9px 24px}
+  .btn-accent:after{content:"→";display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--mint);font-size:16px;transition:transform .25s}
+  .btn-accent:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px rgba(52,211,153,.6)}
+  .btn-accent:hover:after{transform:translateX(3px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn-ghost:after{content:"→";transition:transform .25s}
+  .btn-ghost:hover{background:rgba(127,160,210,.10)}
+  .btn-ghost:hover:after{transform:translateX(3px)}
+  .pend{display:inline-block;background:#FFE14D;color:#000;font:600 11px/1.4 var(--mono);letter-spacing:.06em;padding:3px 8px;border-radius:4px;text-transform:uppercase}
+
+  /* nav */
+  nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,26,51,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;font-size:19px;letter-spacing:-.01em;color:var(--text)}
+  .logo i{width:30px;height:30px;border-radius:8px;background:var(--sky);color:var(--navy);font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{text-decoration:none;font-size:15px;color:#D3E2F4}
+  .nav-links a:hover{color:#fff}
+  .nav-links .btn{color:var(--navy);font-size:14.5px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 100px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:64px;align-items:center;width:100%}
+  .hero h1{font-size:clamp(42px,5.6vw,74px);margin-bottom:26px}
+  .hero h1 span,.hero h1 em{display:block}
+  .hero h1 em{font-style:normal;color:var(--mint)}
+  .hero .sub{font-size:19px;max-width:620px;margin-bottom:36px}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* foto con efecto de franjas al pasar el mouse */
+  .slice{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#0F2447;border:1px solid var(--line)}
+  .slice img,.slice canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .slice.ready img{visibility:hidden}
+
+  /* vsl */
+  .video{margin:44px auto 0;max-width:860px;aspect-ratio:16/9;background:var(--navy);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 30px 60px -30px rgba(10,26,51,.5)}
+  .play{width:76px;height:76px;border-radius:50%;background:var(--mint);position:relative}
+  .play:after{content:"";position:absolute;left:31px;top:24px;border-left:20px solid var(--navy);border-top:14px solid transparent;border-bottom:14px solid transparent}
+
+  /* stats */
+  .statbar{padding:70px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:8px 26px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat b{display:block;font-size:clamp(38px,4.6vw,56px);font-weight:500;letter-spacing:-.03em;color:var(--text);line-height:1.1}
+  .stat span{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+  /* listas con líneas divisorias */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .x-list,.ck-list{list-style:none;margin-top:22px}
+  .x-list li,.ck-list li{padding:13px 0 13px 32px;border-bottom:1px solid var(--line);position:relative;color:var(--muted)}
+  .x-list li:before{content:"✕";position:absolute;left:2px;color:#94A3B8;font-size:14px;top:14px}
+  .ck-list li:before{content:"✓";position:absolute;left:2px;color:var(--acc);font-weight:700}
+  .punch p{font-size:25px;letter-spacing:-.01em;color:var(--text);margin-top:16px;line-height:1.25}
+  .punch p:last-child{color:var(--acc)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:38px}
+
+  /* pasos */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:52px}
+  .step,.card,.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;transition:border-color .25s,transform .25s}
+  .dark .step,.dark .card,.deep .card{background:var(--card-d);border-color:rgba(125,170,230,.22)}
+  .step:hover,.card:hover,.tcard:hover{border-color:var(--acc);transform:translateY(-2px)}
+  .step .n,.icon{font-family:var(--mono);font-size:14px;color:var(--acc);display:block;margin-bottom:14px}
+  .closing{margin-top:60px}
+  .closing h3{font-size:30px;margin-bottom:24px}
+
+  /* método */
+  .big3{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text);margin:6px 0 18px}
+  .big3 em{font-style:normal;color:var(--acc)}
+
+  /* diferencia */
+  .diff{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-top:1px solid var(--line)}
+  .diff div{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+  .diff div:nth-child(odd){border-right:1px solid var(--line)}
+  .diff div:nth-child(even){padding-left:28px}
+  .diff b{display:block;color:var(--text);font-size:19px;font-weight:500;margin-bottom:6px}
+
+  /* ¿es para ti? */
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+  .fit > div{border:1px solid var(--line);border-radius:var(--r);padding:36px;background:var(--card)}
+  .fit > div:first-child{background:var(--navy);--text:#fff;--muted:#B9CCE6;--line:rgba(125,170,230,.2);--acc:var(--mint);color:#fff}
+  .fit h3{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--eb)}
+  .fit > div:first-child h3{color:var(--mint)}
+  .fit .no li:before{content:"✕";color:#94A3B8}
+
+  /* tarjetas */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  .card p + p{margin-top:12px}
+
+  /* casos */
+  .tcard{display:flex;flex-direction:column}
+  .who{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .av{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none}
+  .who b{font-weight:600;font-size:18px}
+  .who small{color:var(--muted);font-size:13.5px}
+  .who a{color:var(--blue)}
+  .tcard h4{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--eb);margin:16px 0 6px;font-weight:500;padding-top:14px;border-top:1px solid var(--line)}
+  .tcard q{display:block;margin-top:auto;padding-top:18px;font-style:italic;color:var(--muted)}
+  .disclaimer{font-size:13px;margin-top:28px;opacity:.8}
+
+  /* equipo */
+  .team{display:grid;grid-template-columns:380px 1fr;gap:64px;align-items:center}
+  .role{font-size:16px;color:var(--mint);margin-bottom:16px;font-weight:500}
+
+  /* programas */
+  .prog{display:flex;flex-direction:column}
+  .prog .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--eb)}
+  .prog ul{margin:16px 0 28px}
+  .prog .btn{margin-top:auto}
+  .prog.featured{background:var(--navy);border-color:var(--navy);--text:#fff;--muted:#B9CCE6;--line:rgba(125,170,230,.2);--acc:var(--mint);--eb:var(--mint);color:#fff}
+
+  /* cta final */
+  .final h2{font-size:clamp(36px,5vw,62px)}
+  .calendly-inline-widget{min-width:320px;height:720px;max-width:1000px;margin:40px auto 0;background:var(--card-d);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .cal-fallback{font-size:14px;margin-top:14px}
+  .cal-fallback a{color:var(--mint)}
+  .seals{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .seals span{font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+
+  /* footer */
+  footer{background:var(--deep);padding:64px 0 36px;overflow:hidden}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot a{color:#D3E2F4;text-decoration:none;font-size:15px}
+  .foot a:hover{color:#fff}
+  .watermark{font-size:clamp(90px,19vw,250px);font-weight:500;letter-spacing:-.05em;color:#11264A;line-height:1;margin:40px 0 28px;user-select:none}
+  .legal{border-top:1px solid var(--line);padding-top:22px;font-size:14px;color:var(--muted)}
+
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .fade.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    section{padding:88px 0}
+    .two,.fit,.team,.hero-grid{grid-template-columns:1fr;gap:40px}
+    .diff{grid-template-columns:1fr}
+    .diff div:nth-child(odd){border-right:0}
+    .diff div:nth-child(even){padding-left:0}
+    .cards{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr;gap:30px 0}
+    .stat:nth-child(3){border-left:0}
+    .burger{display:block}
+    .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:26px 24px;gap:20px;border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .hero{padding-top:120px}
+    .hero .slice{max-width:420px;aspect-ratio:4/3}
+    .team .slice{max-width:380px}
+  }
+  @media (max-width:480px){
+    .hero h1{font-size:40px}
+    .btn{width:100%}
+    .fit > div,.card,.tcard,.step,.panel{padding:26px}
+    .stat{padding:8px 14px}
+    .calendly-inline-widget{height:1000px;min-width:0}
+  }
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="top">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="logo"><i>L</i>Learnify Digital</a>
+    <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <div class="nav-links" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+      <a href="#inicio">Inicio</a>
+      <a href="#metodo">Método</a>
+      <a href="#casos">Casos</a>
+      <a href="#programas">Programas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="btn btn-accent cta">Aplicar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero dark has-topo" id="inicio">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+   <div>
+    <span class="eyebrow">Diseño y lanzamiento de negocios para creadores</span>
+    <h1>
+      <span>Ordena tu oferta.</span>
+      <span>Arma tu sistema.</span>
+      <em>Cobra todos los meses.</em>
+    </h1>
+    <p class="sub">Ayudo a creadores hispanos que ya tienen audiencia a convertirla en ingresos recurrentes con un embudo, una comunidad paga y la entrega automatizada con IA. Atacamos la causa (no tienes un sistema), no el síntoma (publicar más).</p>
+    <div class="ctas">
+      <a href="#contacto" class="btn btn-accent cta">Quiero mi diagnóstico gratis</a>
+      <a href="#metodo" class="btn btn-ghost">Ver el método</a>
+    </div>
+   </div>
+   <div class="slice fade"><img src="/assets/img/hero-trabajando.jpg" alt="Mauricio trabajando en un negocio de un cliente"></div>
+  </div>
+</header>
+
+<!-- ============ VSL ============ -->
+<section class="light center">
+  <div class="wrap fade">
+    <span class="eyebrow">Mira esto primero</span>
+    <!-- Titular elegido: opción 1 (a confirmar por Mauricio). El plazo de 90 días es una promesa: confirmar antes de publicar. -->
+    <h2>Convierte tu audiencia en ingresos recurrentes en 90 días, sin publicar más contenido</h2>
+    <p class="lead">Cómo ayudamos a creadores con audiencia a dejar de depender de un lanzamiento o de un solo programa, a través del Método ASI: Audiencia, Sistema, Ingresos.</p>
+    <!-- PENDIENTE: video de Mauricio (YouTube o Vimeo). Reemplazar este bloque por el <iframe>. -->
+    <div class="video">
+      <div class="play"></div>
+      <span class="pend">PENDIENTE: video de Mauricio</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS (solo datos reales del documento) ============ -->
+<section class="statbar deep">
+  <div class="wrap stats fade">
+    <div class="stat"><b>3</b><span>creadores acompañados</span></div>
+    <div class="stat"><b>+275K</b><span>seguidores suman sus audiencias</span></div>
+    <div class="stat"><b>7 días</b><span>del análisis al plan presentado</span></div>
+    <!-- Cupo confirmado por Mauricio: 4 clientes nuevos por mes. -->
+    <div class="stat"><b>4</b><span>cupos nuevos por mes</span></div>
+  </div>
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="light-2 has-topo">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap two">
+    <div class="fade">
+      <span class="eyebrow">El problema real</span>
+      <h2>No te falta audiencia. Te falta un sistema que la convierta.</h2>
+      <p class="lead">Tienes miles de personas que confían en lo que sabes. Pero cada mes vuelves a empezar de cero.</p>
+      <ul class="x-list">
+        <li>Publicas todos los días y las ventas no acompañan.</li>
+        <li>Tienes un solo programa y un techo de ingresos muy claro.</li>
+        <li>Vendes tú sola o tú solo, por mensaje directo, uno por uno.</li>
+        <li>Tienes piezas sueltas: un reto, un evento, un 1 a 1, sin un camino entre ellas.</li>
+        <li>Cada lanzamiento te deja agotado y el mes siguiente se repite.</li>
+      </ul>
+    </div>
+    <div class="fade panel">
+      <h3>¿Por qué pasa?</h3>
+      <p>Porque el contenido trae atención, pero la atención sola no paga. Falta lo que hay entre Instagram y el pago: un embudo (un test, un video o un evento) que lleve a la gente a WhatsApp, a una llamada o a una membresía. Y falta una oferta con escalones, para que quien empieza con poco pueda subir.</p>
+      <div class="punch">
+        <p>Más contenido no lo arregla.</p>
+        <p>Por eso los ingresos no se sostienen.</p>
+        <p>En Learnify lo hacemos distinto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="dark" id="proceso">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Paso a paso</span>
+      <h2>De audiencia suelta a negocio ordenado</h2>
+      <p class="lead">Pocas preguntas, mucho análisis y un plan que puedes ver completo antes de ejecutar.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade"><span class="n">01</span><h3>Diagnóstico gratis</h3><p>Analizo tu Instagram y tus links y en una llamada gratis te muestro 3 oportunidades concretas.</p></div>
+      <div class="step fade"><span class="n">02</span><h3>Análisis completo</h3><p>Días 1 a 3: estudio todo lo público de tu negocio, sin pedirte nada todavía.</p></div>
+      <div class="step fade"><span class="n">03</span><h3>Solo 8 preguntas</h3><p>Día 4: te pregunto únicamente lo que no se ve desde afuera. Nada de formularios eternos.</p></div>
+      <div class="step fade"><span class="n">04</span><h3>Tu modelo, en Miro</h3><p>Días 5 a 7: tu modelo de negocio, tu escalera de oferta y tu plan a 90 días, presentados en un tablero y explicados en una llamada.</p></div>
+      <div class="step fade"><span class="n">05</span><h3>Implementación mes a mes</h3><p>Comunidad, landing, chatbot de WhatsApp y una reunión por semana, con un tablero de tareas y números: miembros, ventas e ingreso recurrente.</p></div>
+      <div class="step fade"><span class="n">06</span><h3>Comunidad de clientes</h3><p>Un encuentro en vivo por mes entre creadores que trabajan conmigo para compartir lo que les está funcionando.</p></div>
+    </div>
+    <div class="closing center fade">
+      <h3>Esto no es una web. Es el sistema completo de tu negocio.</h3>
+      <a href="#contacto" class="btn btn-accent cta">Aplicar · cupos limitados</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section class="light" id="metodo">
+  <div class="wrap two">
+    <div class="fade">
+      <span class="eyebrow">El método</span>
+      <!-- PENDIENTE: nombre del método. "Método ASI" es una propuesta; sin ™ hasta que esté registrado. -->
+      <h2>Método ASI</h2>
+      <p class="big3"><em>Audiencia</em> · Sistema · Ingresos</p>
+      <p class="lead">Partimos de lo que ya tienes, la gente que te sigue y confía en ti, y le construimos alrededor un modelo cerrado: una oferta con escalones, un embudo y una entrega que funciona sin que estés en todo.</p>
+    </div>
+    <div class="fade">
+      <h3>Lo que logra</h3>
+      <ul class="ck-list">
+        <li>Una escalera de oferta clara, de la entrada al programa premium.</li>
+        <li>Un embudo que lleva a tu audiencia de Instagram a WhatsApp, a una llamada o a una membresía.</li>
+        <li>Una comunidad paga que genera ingresos todos los meses.</li>
+        <li>Entrega y seguimiento automatizados con IA: bots de mail, WhatsApp y SMS.</li>
+        <li>Un tablero con tus números para decidir con datos, no con intuición.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIA ============ -->
+<section class="deep">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">La diferencia</span>
+      <h2>Por qué esta vez sí puede funcionar</h2>
+    </div>
+    <div class="diff">
+      <div class="fade"><b>Porque no te doy un curso, te diseño el negocio.</b><p>Sales con tu modelo armado, no con tareas para resolver solo.</p></div>
+      <div class="fade"><b>Porque no te pido más contenido, ordenamos el que ya tienes.</b><p>Tu audiencia ya existe. El trabajo está en lo que pasa después del post.</p></div>
+      <div class="fade"><b>Porque no entrego un plan y me voy, lo implementamos juntos.</b><p>Comunidad, landing y chatbot funcionando, con reuniones semanales.</p></div>
+      <div class="fade"><b>Porque no tomo a cualquiera, trabajo con pocos.</b><p>Cupos por mes para poder entregar bien a cada creador.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ¿ES PARA VOS? ============ -->
+<section class="light-2 has-topo">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Filtro</span>
+      <h2>Learnify no es para todos. Y está bien.</h2>
+    </div>
+    <div class="fit">
+      <div class="fade">
+        <h3>Es para ti si...</h3>
+        <ul class="ck-list">
+          <li>Tienes una audiencia real, de unos 20K a 150K seguidores.</li>
+          <li>Vendes un saber propio: salud, deporte, fe, carrera, negocios.</li>
+          <li>Hablas a público hispano, estés donde estés.</li>
+          <li>Ya vendiste algo y sientes que llegaste a un techo.</li>
+          <li>Quieres ingresos recurrentes, no depender de cada lanzamiento.</li>
+          <li>Estás dispuesto a implementar y a mirar tus números.</li>
+        </ul>
+      </div>
+      <div class="fade no">
+        <h3>No es para ti si...</h3>
+        <ul class="ck-list">
+          <li>Estás empezando y todavía no tienes audiencia.</li>
+          <li>Buscas solo una web bonita.</li>
+          <li>Quieres resultados sin cambiar nada de lo que haces.</li>
+          <li>No vas a dedicar tiempo a las reuniones semanales.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILARES ============ -->
+<section class="dark">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Los 3 pilares</span>
+      <h2>Embudo, comunidad y entrega automatizada</h2>
+    </div>
+    <div class="cards">
+      <div class="card fade"><div class="icon">01</div><h3>Embudo</h3><p>Un camino claro desde tu contenido hasta el pago: un test, un video o un evento que filtra y califica.</p><p>La gente llega a WhatsApp o a una llamada sabiendo qué le ofreces y por qué.</p></div>
+      <div class="card fade"><div class="icon">02</div><h3>Comunidad</h3><p>Una membresía cerrada con buena entrega, donde tus seguidores se convierten en miembros que pagan todos los meses.</p><p>Con escalones para que quien quiera más pueda subir.</p></div>
+      <div class="card fade"><div class="icon">03</div><h3>Entrega con IA</h3><p>Bots de mail, WhatsApp y SMS, landings y agenda de reservas que trabajan mientras tú creas.</p><p>Menos tareas repetidas, más tiempo para lo que solo tú puedes hacer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASOS ============ -->
+<section class="light" id="casos">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Casos</span>
+      <h2>Creadores reales, trabajo real</h2>
+      <p class="lead">Lo que hicimos con cada uno, publicado con su permiso. Sin números inventados.</p>
+    </div>
+    <div class="cards">
+      <div class="tcard fade">
+        <div class="who"><div class="av">N</div><div><b>Natalie Kus</b><br><small>Aprobamed · <a href="https://www.instagram.com/natscholibre/" target="_blank" rel="noopener">@natscholibre</a> (140K)</small></div></div>
+        <p>Lleva médicos hispanohablantes a trabajar en Alemania.</p>
+        <h4>El problema</h4>
+        <!-- PENDIENTE: confirmar el problema con Natalie (en el documento figura "a confirmar") -->
+        <p>Un solo programa y ella sola vendiendo. <span class="pend">A confirmar</span></p>
+        <h4>Lo que hicimos</h4>
+        <p>Una escalera de programas para subir el ticket promedio y la incorporación de un equipo de ventas.</p>
+        <!-- PENDIENTE: frase real de Natalie o resultado concreto (ventas, ticket promedio) -->
+        <q><span class="pend">PENDIENTE: frase de Natalie</span></q>
+      </div>
+      <div class="tcard fade">
+        <div class="who"><div class="av">F</div><div><b>Fabián Lozano</b><br><small>Primal Golf System · <a href="https://www.instagram.com/fabianlozanogolf/" target="_blank" rel="noopener">@fabianlozanogolf</a> (27,6K)</small></div></div>
+        <p>Entrenador de golf con método biomecánico.</p>
+        <h4>El problema</h4>
+        <!-- PENDIENTE: confirmar el problema con Fabián (en el documento figura "a confirmar") -->
+        <p>Mucho contenido y poca venta ordenada. <span class="pend">A confirmar</span></p>
+        <h4>Lo que hicimos</h4>
+        <p>Estrategia de contenido, canales de venta, landing page y anuncios para escalar el negocio.</p>
+        <!-- PENDIENTE: frase real de Fabián o resultado concreto -->
+        <q><span class="pend">PENDIENTE: frase de Fabián</span></q>
+      </div>
+      <div class="tcard fade">
+        <div class="who"><div class="av">E</div><div><b>Elisa Chiaradia</b><br><small>RESTORED y Compass Moving · @elisachiaradia3 (108K)</small></div></div>
+        <p>Fe y fitness en Dallas, y una empresa de mudanzas de lujo.</p>
+        <h4>El problema</h4>
+        <p>Piezas sueltas: programa 1 a 1, un reto, eventos y una empresa nueva.</p>
+        <h4>Lo que hicimos</h4>
+        <p>Una comunidad cerrada con membresía, un plan a USD 10k por mes y un plan de socios para Compass, todo presentado en Miro en menos de 24 horas.</p>
+        <!-- PENDIENTE: frase real de Elisa -->
+        <q><span class="pend">PENDIENTE: frase de Elisa</span></q>
+      </div>
+    </div>
+    <!-- PENDIENTE: testimonios en video de los 3 (pedir un video corto a cada uno) y capturas de sus perfiles -->
+    <p class="disclaimer center">Resultados individuales. No son típicos ni garantizados.</p>
+    <div class="center" style="margin-top:34px"><a href="#contacto" class="btn btn-accent cta">Agendar diagnóstico gratis</a></div>
+  </div>
+</section>
+
+<!-- ============ EQUIPO ============ -->
+<section class="dark">
+  <div class="wrap team">
+    <div class="slice fade"><img src="/assets/img/mauricio-perfil.jpg" alt="Mauricio Martín, fundador de Learnify Digital"></div>
+    <div class="fade">
+      <span class="eyebrow">Quién está detrás</span>
+      <h2>Mauricio Martín</h2>
+      <p class="role">Fundador de Learnify Digital LLC</p>
+      <p class="lead">Diseño y lanzo negocios para creadores y emprendedores hispanos. Analizo todo lo que ya tienes, armo un modelo cerrado con comunidad y buena entrega, y lo implementamos con herramientas de IA que construí para eso.</p>
+      <p style="margin-top:14px"><span class="pend">PENDIENTE</span> 2 o 3 líneas de tu historia contadas por ti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMAS (sin precios, se dan en la llamada) ============ -->
+<section class="light-2" id="programas">
+  <div class="wrap">
+    <div class="center fade">
+      <span class="eyebrow">Programas</span>
+      <h2>Elige hasta dónde quieres llegar</h2>
+      <p class="lead">Todo empieza con un diagnóstico gratis. La inversión se conversa en la llamada.</p>
+    </div>
+    <div class="cards">
+      <div class="card prog fade">
+        <span class="tag">Para empezar</span>
+        <h3 style="margin-top:8px">Kit de negocio</h3>
+        <p>Para quien quiere el plan y lo ejecuta por su cuenta.</p>
+        <ul class="ck-list"><li>Análisis completo</li><li>Modelo cerrado y escalera de oferta</li><li>Plan a 90 días</li><li>Presentación en Miro</li></ul>
+        <a href="#contacto" class="btn btn-ghost cta">Ver más</a>
+      </div>
+      <div class="card prog featured fade">
+        <span class="tag">El más elegido</span>
+        <h3 style="margin-top:8px">Implementación mensual</h3>
+        <p>Para quien quiere el sistema funcionando, no solo el plan.</p>
+        <ul class="ck-list"><li>Todo el Kit de negocio</li><li>Armado de comunidad y landing</li><li>Chatbot de WhatsApp</li><li>Una reunión por semana</li></ul>
+        <a href="#contacto" class="btn btn-accent cta">Ver más</a>
+      </div>
+      <div class="card prog fade">
+        <span class="tag">Para crecer en grande</span>
+        <h3 style="margin-top:8px">Socio de crecimiento</h3>
+        <p>Para negocios que ya facturan y quieren escalar.</p>
+        <ul class="ck-list"><li>Todo lo anterior</li><li>Anuncios con especialista</li><li>Acuerdo a medida por resultados</li></ul>
+        <a href="#contacto" class="btn btn-ghost cta">Ver más</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="dark final center has-topo" id="contacto">
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <div class="wrap fade">
+    <span class="eyebrow">Disponibilidad limitada</span>
+    <h2>Tu negocio ordenado empieza con una sola llamada</h2>
+    <p class="lead">Tomo como máximo 4 creadores nuevos por mes para entregar bien a cada uno. Elige un horario abajo para tu diagnóstico gratis: analizo tu perfil antes y te llevas 3 oportunidades concretas, trabajes conmigo o no.</p>
+    <!-- Agenda de Calendly embebida (siempre abierta). Para cambiar de evento, cambiá el link en data-url y en el link de abajo. -->
+    <div class="calendly-inline-widget" data-url="https://calendly.com/mauriciosamuelmartin-ry4d/free-website-and-ai-assistant-demo?hide_gdpr_banner=1&background_color=0a1a33&text_color=ffffff&primary_color=34d399"></div>
+    <p class="cal-fallback">¿No ves la agenda? <a href="https://calendly.com/mauriciosamuelmartin-ry4d/free-website-and-ai-assistant-demo" target="_blank" rel="noopener">Ábrela en Calendly</a>.</p>
+    <div class="seals"><span>Privado y confidencial</span><span>Confirmación automática</span><span>Máximo 4 clientes nuevos por mes</span></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#inicio" class="logo"><i>L</i>Learnify Digital</a>
+      <div class="foot-links">
+        <a href="#metodo">Método</a>
+        <a href="#casos">Casos</a>
+        <a href="#contacto">Agendar una llamada</a>
+        <a href="/politicas.html?tab=priv">Privacidad</a>
+        <a href="/politicas.html?tab=term">Términos</a>
+        <a href="/politicas.html?tab=resu">Aviso sobre resultados</a>
+        <a href="/empresas.html">Empresas</a>
+        <a href="https://www.instagram.com/learnifydigital/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="watermark" aria-hidden="true">Learnify</div>
+    <div class="legal">© <span id="y"></span> Learnify Digital LLC · Empresa registrada en Wyoming, Estados Unidos · Online para creadores hispanos en todo el mundo</div>
+  </div>
+</footer>
+
+<script>
+  /* Todos los botones de aplicar (.cta) bajan a #contacto, donde está la agenda de Calendly. */
+  document.getElementById('y').textContent = new Date().getFullYear();
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  document.querySelectorAll('.fade').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Líneas topográficas que se curvan alrededor del mouse ---------- */
+  (function(){
+    // ruido suave (value noise) con semilla fija
+    var P = []; for (var i=0;i<512;i++){ P.push(((Math.sin(i*127.1+311.7)*43758.5453)%1+1)%1); }
+    function h(x,y){ return P[((x*73856093 ^ y*19349663)>>>0) % 512]; }
+    function sm(t){ return t*t*(3-2*t); }
+    function noise(x,y){
+      var xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi, u=sm(xf), v=sm(yf);
+      var a=h(xi,yi), b=h(xi+1,yi), c=h(xi,yi+1), d=h(xi+1,yi+1);
+      return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
+    }
+    function topo(cv){
+      var sec = cv.parentElement, ctx = cv.getContext('2d');
+      var W=0,H=0,dpr=1,cols=0,rows=0,S=16,F=null;
+      var seed = Math.random()*50;
+      var m = {x:-999,y:-999,tx:-999,ty:-999,a:0,ta:0};
+      var t = 0, visible = false, raf = 0;
+      function size(){
+        var r = sec.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio||1, 2);
+        W = r.width; H = r.height;
+        cv.width = W*dpr; cv.height = H*dpr;
+        cols = Math.ceil(W/S)+1; rows = Math.ceil(H/S)+1;
+        F = new Float32Array(cols*rows);
+        draw();
+      }
+      function field(){
+        var k=0, R2 = 200*200;
+        for (var j=0;j<rows;j++){
+          for (var i=0;i<cols;i++){
+            var x=i*S, y=j*S;
+            var v = noise(x/420+seed, y/420+t)*0.7 + noise(x/170+seed*2, y/170-t)*0.3;
+            if (m.a > 0.001){
+              var dx=x-m.x, dy=y-m.y;
+              v += m.a*0.55*Math.exp(-(dx*dx+dy*dy)/R2);
+            }
+            F[k++] = v;
+          }
+        }
+      }
+      function draw(){
+        if (!F) return;
+        field();
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.clearRect(0,0,W,H);
+        ctx.strokeStyle = getComputedStyle(sec).getPropertyValue('--topo') || 'rgba(110,160,230,.3)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var L=1; L<26; L++){
+          var lv = L/22;
+          for (var j=0;j<rows-1;j++){
+            for (var i=0;i<cols-1;i++){
+              var a=F[j*cols+i], b=F[j*cols+i+1], c=F[(j+1)*cols+i+1], d=F[(j+1)*cols+i];
+              var idx = (a>lv?8:0)|(b>lv?4:0)|(c>lv?2:0)|(d>lv?1:0);
+              if (idx===0||idx===15) continue;
+              var x=i*S, y=j*S;
+              var T=[x+S*(lv-a)/(b-a), y], Rr=[x+S, y+S*(lv-b)/(c-b)], B=[x+S*(lv-d)/(c-d), y+S], Lf=[x, y+S*(lv-a)/(d-a)];
+              var segs;
+              switch(idx){
+                case 1: case 14: segs=[Lf,B]; break;
+                case 2: case 13: segs=[B,Rr]; break;
+                case 3: case 12: segs=[Lf,Rr]; break;
+                case 4: case 11: segs=[T,Rr]; break;
+                case 5: segs=[Lf,T,B,Rr]; break;
+                case 6: case 9: segs=[T,B]; break;
+                case 7: case 8: segs=[Lf,T]; break;
+                case 10: segs=[Lf,B,T,Rr]; break;
+              }
+              for (var s=0;s<segs.length;s+=2){ ctx.moveTo(segs[s][0],segs[s][1]); ctx.lineTo(segs[s+1][0],segs[s+1][1]); }
+            }
+          }
+        }
+        ctx.stroke();
+      }
+      function loop(){
+        raf = 0;
+        if (!visible) return;
+        if (!REDUCED) t += 0.0009;
+        m.x += (m.tx-m.x)*0.12; m.y += (m.ty-m.y)*0.12; m.a += (m.ta-m.a)*0.08;
+        draw();
+        if (!REDUCED || Math.abs(m.ta-m.a)>0.01) raf = requestAnimationFrame(loop);
+      }
+      function kick(){ if (!raf && visible) raf = requestAnimationFrame(loop); }
+      sec.addEventListener('pointermove', function(e){
+        if (REDUCED) return;
+        var r = sec.getBoundingClientRect();
+        m.tx = e.clientX-r.left; m.ty = e.clientY-r.top;
+        if (m.a < 0.01){ m.x = m.tx; m.y = m.ty; }
+        m.ta = 1; kick();
+      });
+      sec.addEventListener('pointerleave', function(){ m.ta = 0; kick(); });
+      if ('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(sec);
+      } else { visible = true; kick(); }
+      if ('ResizeObserver' in window) new ResizeObserver(size).observe(sec); else window.addEventListener('resize', size);
+      size();
+    }
+    document.querySelectorAll('canvas.topo').forEach(topo);
+  })();
+
+  /* ---------- Fotos en franjas que se desplazan al pasar el mouse ---------- */
+  (function(){
+    document.querySelectorAll('.slice').forEach(function(box){
+      var img = box.querySelector('img'), cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+      var N = 16, off = new Array(N).fill(0), tgt = new Array(N).fill(0), mx = -1, raf = 0, W=0, H=0, dpr=1;
+      function ready(){
+        if (!img.naturalWidth) return;
+        box.appendChild(cv); box.classList.add('ready'); size();
+      }
+      function size(){
+        var r = box.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio||1,2);
+        W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; draw();
+      }
+      function draw(){
+        if (!W) return;
+        var iw = img.naturalWidth, ih = img.naturalHeight, sc = Math.max(W/iw, H/ih);
+        var sw = W/sc, sh = H/sc, sx = (iw-sw)/2, sy = (ih-sh)/2;
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.fillStyle = '#0F2447'; ctx.fillRect(0,0,W,H);
+        var w = W/N;
+        for (var i=0;i<N;i++){
+          var o = off[i], stretch = 1 + Math.abs(o)/H*1.6;
+          var srcH = sh/stretch, srcY = sy + (sh-srcH)/2 - o/sc*0.6;
+          srcY = Math.max(0, Math.min(ih-srcH, srcY));
+          ctx.drawImage(img, sx + i*(sw/N), srcY, sw/N + 0.5, srcH, i*w, 0, w + 0.5, H);
+        }
+        ctx.fillStyle = 'rgba(255,255,255,.10)';
+        for (var k=1;k<N;k++) ctx.fillRect(Math.round(k*w), 0, 1, H);
+      }
+      function loop(){
+        raf = 0; var moving = false;
+        for (var i=0;i<N;i++){
+          var c = (i+.5)*W/N;
+          tgt[i] = mx < 0 ? 0 : Math.exp(-Math.pow((c-mx)/(W*0.16),2)) * (i%2 ? 1 : -1) * H*0.16;
+          off[i] += (tgt[i]-off[i])*0.14;
+          if (Math.abs(tgt[i]-off[i]) > 0.3) moving = true;
+        }
+        draw();
+        if (moving) raf = requestAnimationFrame(loop);
+      }
+      if (!REDUCED){
+        box.addEventListener('pointermove', function(e){ mx = e.clientX - box.getBoundingClientRect().left; if(!raf) raf = requestAnimationFrame(loop); });
+        box.addEventListener('pointerleave', function(){ mx = -1; if(!raf) raf = requestAnimationFrame(loop); });
+      }
+      if ('ResizeObserver' in window) new ResizeObserver(function(){ if (box.classList.contains('ready')) size(); }).observe(box);
+      if (img.complete) ready(); else img.addEventListener('load', ready);
+    });
+  })();
+</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
